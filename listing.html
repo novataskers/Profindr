@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mike's Construction & Remodeling — ProFindr</title>
+  <meta name="description" content="Trusted general contractor in Houston, TX. Full-service home remodeling, kitchen renovations, and new construction. 8 years of experience and 156 completed projects.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* --- Listing detail specific styles --- */
+    .listing-detail { padding-top: var(--header-height); }
+
+    .listing-hero {
+      position: relative;
+      height: 380px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+    }
+    .listing-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.35;
+    }
+    .listing-hero-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 48px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.8));
+      color: white;
+    }
+    .listing-hero-overlay .badge { margin-bottom: 12px; }
+    .listing-hero-overlay h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .listing-hero-overlay .listing-meta {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+    .listing-hero-overlay .listing-meta span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .listing-body { padding: 48px 0 80px; }
+
+    .listing-layout {
+      display: grid;
+      grid-template-columns: 1fr 370px;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .listing-main { min-width: 0; }
+
+    .listing-section {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      border: 1px solid var(--gray-100);
+      margin-bottom: 24px;
+    }
+
+    .listing-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 16px;
+    }
+
+    .listing-section p {
+      font-size: 15px;
+      color: var(--gray-600);
+      line-height: 1.8;
+    }
+
+    .services-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .service-tag {
+      padding: 6px 16px;
+      background: rgba(79,70,229,0.06);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(79,70,229,0.1);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .gallery-grid img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: transform var(--transition-base);
+    }
+    .gallery-grid img:hover { transform: scale(1.03); }
+
+    .service-areas-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .service-areas-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--gray-600);
+    }
+    .service-areas-list li i { color: var(--success); font-size: 12px; }
+
+    /* Sidebar on listing page */
+    .listing-sidebar {
+      position: sticky;
+      top: calc(var(--header-height) + 24px);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .quote-box {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      border: 1px solid var(--gray-100);
+      text-align: center;
+    }
+    .quote-box h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 8px;
+    }
+    .quote-box p {
+      font-size: 13px;
+      color: var(--gray-500);
+      margin-bottom: 20px;
+    }
+    .quote-box .btn { width: 100%; margin-bottom: 10px; }
+
+    .listing-disclaimer {
+      background: rgba(239, 68, 68, 0.04);
+      border: 1px solid rgba(239, 68, 68, 0.12);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .listing-disclaimer p {
+      font-size: 11px;
+      line-height: 1.6;
+      color: var(--gray-500);
+    }
+    .listing-disclaimer i { color: var(--danger); margin-right: 6px; }
+
+    .active-jobs-list { margin-top: 16px; }
+    .active-job-item {
+      padding: 14px;
+      background: var(--gray-50);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+    }
+    .active-job-item h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray-800);
+      margin-bottom: 4px;
+    }
+    .active-job-item span {
+      font-size: 12px;
+      color: var(--gray-400);
+    }
+
+    @media (max-width: 768px) {
+      .listing-layout { grid-template-columns: 1fr; }
+      .listing-hero { height: 260px; }
+      .listing-hero-overlay { padding: 24px; }
+      .listing-hero-overlay h1 { font-size: 24px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header scrolled" id="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" id="logo">
+        <div class="logo-icon"><i class="fas fa-compass"></i></div>
+        ProFindr
+      </a>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html#categories">Browse</a>
+        <a href="index.html#listings">Listings</a>
+        <a href="index.html#jobs">Jobs</a>
+        <a href="index.html#blog">Blog</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm" id="listing-login-btn">Log In</button>
+        <button class="btn btn-primary btn-sm" id="listing-post-job-btn"><i class="fas fa-plus"></i> Post a Job</button>
+        <button class="mobile-menu-btn" id="listing-mobile-menu-btn" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-inner">
+      <button class="mobile-nav-close" onclick="toggleMobileMenu()"><i class="fas fa-times"></i></button>
+      <a href="index.html#categories" class="mobile-nav-link">Browse Categories</a>
+      <a href="index.html#listings" class="mobile-nav-link">Listings</a>
+      <a href="index.html#jobs" class="mobile-nav-link">Jobs</a>
+      <a href="index.html#blog" class="mobile-nav-link">Blog</a>
+    </div>
+  </div>
+
+  <!-- LISTING DETAIL -->
+  <main class="listing-detail">
+    <!-- Hero/Cover -->
+    <div class="listing-hero">
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1400&h=500&fit=crop" alt="Mike's Construction">
+      <div class="listing-hero-overlay">
+        <span class="badge badge-success"><i class="fas fa-check-circle"></i> Verified</span>
+        <h1>Mike's Construction & Remodeling</h1>
+        <div class="listing-meta">
+          <span><i class="fas fa-location-dot"></i> Houston, TX</span>
+          <span><i class="fas fa-briefcase"></i> 156 Jobs Completed</span>
+          <span><i class="fas fa-clock"></i> 8 Years in Business</span>
+          <span><i class="fas fa-tag"></i> General Contractor</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="listing-body">
+      <div class="container">
+        <div class="listing-layout">
+          <!-- Left Content -->
+          <div class="listing-main">
+            <!-- About -->
+            <div class="listing-section" id="listing-about">
+              <h2>About This Business</h2>
+              <p>Mike's Construction & Remodeling is a full-service general contracting company based in Houston, Texas. With over 8 years of experience and 156 completed projects, we specialize in kitchen and bathroom remodeling, home additions, and new construction. Our team of licensed professionals delivers quality craftsmanship on every project, from small repairs to full-scale renovations.</p>
+              <br>
+              <p>We take pride in transparent communication, fair pricing, and delivering projects on time. Every project begins with a free consultation to understand your vision, followed by a detailed proposal so you know exactly what to expect.</p>
+            </div>
+
+            <!-- Services -->
+            <div class="listing-section" id="listing-services">
+              <h2>Services Offered</h2>
+              <div class="services-tags">
+                <span class="service-tag">Kitchen Remodeling</span>
+                <span class="service-tag">Bathroom Renovation</span>
+                <span class="service-tag">Home Additions</span>
+                <span class="service-tag">Flooring</span>
+                <span class="service-tag">Drywall</span>
+                <span class="service-tag">Painting</span>
+                <span class="service-tag">Deck Building</span>
+                <span class="service-tag">Roofing</span>
+                <span class="service-tag">Siding</span>
+                <span class="service-tag">Window Installation</span>
+              </div>
+            </div>
+
+            <!-- Portfolio/Gallery -->
+            <div class="listing-section" id="listing-gallery">
+              <h2>Portfolio</h2>
+              <div class="gallery-grid">
+                <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop" alt="Project 1">
+                <img src="https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=400&h=300&fit=crop" alt="Project 2">
+                <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=400&h=300&fit=crop" alt="Project 3">
+                <img src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?w=400&h=300&fit=crop" alt="Project 4">
+                <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&h=300&fit=crop" alt="Project 5">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=300&fit=crop" alt="Project 6">
+              </div>
+            </div>
+
+            <!-- Service Areas -->
+            <div class="listing-section" id="listing-areas">
+              <h2>Service Areas</h2>
+              <ul class="service-areas-list">
+                <li><i class="fas fa-check"></i> Houston</li>
+                <li><i class="fas fa-check"></i> Katy</li>
+                <li><i class="fas fa-check"></i> Sugar Land</li>
+                <li><i class="fas fa-check"></i> The Woodlands</li>
+                <li><i class="fas fa-check"></i> Pearland</li>
+                <li><i class="fas fa-check"></i> Spring</li>
+                <li><i class="fas fa-check"></i> Cypress</li>
+                <li><i class="fas fa-check"></i> Pasadena</li>
+              </ul>
+            </div>
+
+            <!-- Active Jobs -->
+            <div class="listing-section" id="listing-active-jobs">
+              <h2>Active Jobs & Bids</h2>
+              <p>Current open projects from this contractor:</p>
+              <div class="active-jobs-list">
+                <div class="active-job-item">
+                  <h4>Kitchen Remodel — Full Gut Renovation</h4>
+                  <span><i class="fas fa-location-dot"></i> Houston, TX • $15,000–$25,000 • 7 bids</span>
+                </div>
+                <div class="active-job-item">
+                  <h4>Master Bathroom Upgrade</h4>
+                  <span><i class="fas fa-location-dot"></i> Katy, TX • $8,000–$12,000 • 3 bids</span>
+                </div>
+              </div>
+              <button class="btn btn-outline btn-sm" style="margin-top:16px;" id="view-all-jobs-btn">View All Jobs</button>
+            </div>
+          </div>
+
+          <!-- Right Sidebar -->
+          <aside class="listing-sidebar">
+            <!-- Contact & Quote -->
+            <div class="quote-box" id="quote-box">
+              <h3>Get a Free Quote</h3>
+              <p>Request a consultation with this contractor</p>
+              <button class="btn btn-primary" id="request-quote-btn"><i class="fas fa-phone"></i> Request Quote</button>
+              <button class="btn btn-outline" id="message-btn"><i class="fas fa-envelope"></i> Send Message</button>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="listing-disclaimer" id="listing-disclaimer">
+              <p><i class="fas fa-triangle-exclamation"></i> <strong>DISCLAIMER:</strong> This service provider is an independent advertiser and has not been vetted or verified by ProFindr. Users are responsible for conducting their own due diligence before engaging this provider.</p>
+            </div>
+
+            <!-- Contextual Affiliate Products -->
+            <div class="sidebar-block" id="listing-affiliate-products">
+              <h3 class="sidebar-block-title"><i class="fas fa-tools"></i> Tools for Your Project</h3>
+
+              <div class="affiliate-product">
+                <div class="affiliate-product-img">
+                  <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?w=150&h=150&fit=crop" alt="Drill">
+                </div>
+                <div class="affiliate-product-info">
+                  <div class="affiliate-product-name">20V Cordless Drill Kit</div>
+                  <div class="affiliate-product-price">$89.99 <span class="old-price">$129.99</span></div>
+                  <div class="affiliate-tag">Sponsored • Amazon</div>
+                </div>
+              </div>
+
+              <div class="affiliate-product">
+                <div class="affiliate-product-img">
+                  <img src="https://images.unsplash.com/photo-1581783898377-1c85bf937427?w=150&h=150&fit=crop" alt="Tool Set">
+                </div>
+                <div class="affiliate-product-info">
+                  <div class="affiliate-product-name">150-Piece Home Tool Set</div>
+                  <div class="affiliate-product-price">$54.97 <span class="old-price">$79.99</span></div>
+                  <div class="affiliate-tag">Sponsored • Home Depot</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sponsor Ad -->
+            <div class="sidebar-block" style="padding:0; border:none; background:transparent;">
+              <div class="sidebar-banner" id="listing-sidebar-banner">
+                <h4>Need Financing?</h4>
+                <p>Home improvement loans from $5K–$100K</p>
+                <button class="btn btn-sm btn-accent">Get Pre-Approved</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo"><div class="logo-icon"><i class="fas fa-compass"></i></div>ProFindr</div>
+          <p>Connecting homeowners with trusted local professionals.</p>
+          <div class="footer-social">
+            <a href="#" id="listing-social-fb"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" id="listing-social-tw"><i class="fab fa-x-twitter"></i></a>
+            <a href="#" id="listing-social-ig"><i class="fab fa-instagram"></i></a>
+            <a href="#" id="listing-social-li"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="index.html">Browse Pros</a></li>
+            <li><a href="#">Post a Job</a></li>
+            <li><a href="#">List Your Business</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="#">Realtors</a></li>
+            <li><a href="#">Contractors</a></li>
+            <li><a href="#">Plumbers</a></li>
+            <li><a href="#">Electricians</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-disclaimer">
+        <div class="disclaimer-box" id="listing-footer-disclaimer">
+          <i class="fas fa-triangle-exclamation"></i>
+          <p><strong>DISCLAIMER:</strong> All service providers listed on this platform are independent advertisers and have not been vetted or verified by ProFindr. Users are responsible for conducting their own due diligence before engaging any provider. <strong>AFFILIATE DISCLOSURE:</strong> Some product links on this site are affiliate links.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 ProFindr. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    function toggleMobileMenu() {
+      const nav = document.getElementById('mobileNav');
+      nav.classList.toggle('active');
+      document.body.style.overflow = nav.classList.contains('active') ? 'hidden' : '';
+    }
+
+    // Fade in on load
+    document.addEventListener('DOMContentLoaded', () => {
+      document.body.style.opacity = '0';
+      setTimeout(() => {
+        document.body.style.transition = 'opacity 0.5s ease';
+        document.body.style.opacity = '1';
+      }, 100);
+    });
+  </script>
+</body>
+</html>
