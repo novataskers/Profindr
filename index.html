@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ProFindr — Find Local Professionals Near You</title>
-  <meta name="description" content="Find trusted local professionals near you. Search, connect, and hire plumbers, electricians, contractors, realtors and more.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ProFindr — Find Trusted Professionals in the Cayman Islands</title>
+  <meta name="description" content="Find 800+ trusted local professionals across the Cayman Islands. Search, connect, and hire plumbers, electricians, contractors, realtors and more in George Town, West Bay, Seven Mile Beach and beyond.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -29,14 +29,10 @@
         <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle dark mode">
           <i class="fas fa-moon"></i>
         </button>
-
-        <!-- Guest buttons -->
         <div class="auth-guest" style="display:flex;gap:8px;">
           <button class="btn btn-ghost btn-sm" onclick="openModal('loginModal')">Log In</button>
           <button class="btn btn-primary btn-sm" onclick="openModal('signupModal')">Sign Up</button>
         </div>
-
-        <!-- Logged-in user -->
         <div class="auth-user" style="display:none;gap:8px;align-items:center;">
           <button class="btn btn-primary btn-sm" onclick="if(requireAuth('post a job')) openModal('postJobModal')">
             <i class="fas fa-plus"></i> Post Job
@@ -46,7 +42,6 @@
             <span class="user-name auth-user-name">User</span>
           </div>
         </div>
-
         <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
           <i class="fas fa-bars"></i>
         </button>
@@ -79,29 +74,34 @@
     <div class="container">
       <div class="fade-up">
         <h1 class="hero-title">
-          Find the Right <span class="highlight">Professional</span><br>Near You
+          Find the Right <span class="highlight">Professional</span><br>in the Cayman Islands
         </h1>
         <p class="hero-subtitle">
-          Search for trusted local pros — or post a job and let them come to you.
+          Search 800+ trusted local pros across Grand Cayman — or post a job and let them come to you.
         </p>
       </div>
 
-      <div class="search-bar fade-up" id="searchBar">
-        <div class="search-input-wrap">
-          <i class="fas fa-search"></i>
-          <input type="text" placeholder="What do you need? (e.g. Plumber, Electrician)" id="searchService">
+      <!-- Search container with suggestions OUTSIDE the search bar -->
+      <div class="search-container fade-up">
+        <div class="search-bar" id="searchBar">
+          <div class="search-input-wrap">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="What do you need? (e.g. Plumber)" id="searchService" autocomplete="off">
+          </div>
+          <div class="search-divider"></div>
+          <div class="search-input-wrap">
+            <i class="fas fa-location-dot"></i>
+            <input type="text" placeholder="Location (e.g. George Town)" id="searchLocation" autocomplete="off">
+          </div>
+          <button class="btn btn-primary" id="searchBtn">Search</button>
         </div>
-        <div class="search-divider"></div>
-        <div class="search-input-wrap">
-          <i class="fas fa-location-dot"></i>
-          <input type="text" placeholder="City or ZIP code" id="searchLocation">
-        </div>
-        <button class="btn btn-primary" id="searchBtn">Search</button>
+        <div class="search-suggestions" id="serviceSuggestions"></div>
+        <div class="search-suggestions" id="locationSuggestions"></div>
       </div>
 
       <!-- Location detect -->
       <div class="location-bar fade-up">
-        <span id="locationDisplay">📍 Location not set</span>
+        <span id="locationDisplay">📍 Cayman Islands</span>
         <button onclick="detectLocation()"><i class="fas fa-crosshairs"></i> Detect my location</button>
       </div>
 
@@ -110,16 +110,16 @@
 
       <div class="hero-stats fade-up">
         <div class="hero-stat">
-          <div class="number">10<span>K+</span></div>
+          <div class="number" id="statTotalPros">800<span>+</span></div>
           <div class="label">Professionals</div>
         </div>
         <div class="hero-stat">
-          <div class="number">5<span>K+</span></div>
-          <div class="label">Jobs Posted</div>
+          <div class="number" id="statTotalCats">8</div>
+          <div class="label">Categories</div>
         </div>
         <div class="hero-stat">
-          <div class="number">50<span>+</span></div>
-          <div class="label">Categories</div>
+          <div class="number" id="statTotalLocs">20</div>
+          <div class="label">Locations</div>
         </div>
       </div>
     </div>
@@ -130,28 +130,28 @@
     <div class="container">
       <div class="categories-grid fade-up">
         <div class="category-card" onclick="searchCategory('Plumber')">
-          <div class="category-icon">🔧</div><h3>Plumbers</h3><span>890 Pros</span>
+          <div class="category-icon">🔧</div><h3>Plumbers</h3><span>100 Pros</span>
         </div>
         <div class="category-card" onclick="searchCategory('Electrician')">
-          <div class="category-icon">⚡</div><h3>Electricians</h3><span>760 Pros</span>
+          <div class="category-icon">⚡</div><h3>Electricians</h3><span>100 Pros</span>
         </div>
         <div class="category-card" onclick="searchCategory('General Contractor')">
-          <div class="category-icon">🏗️</div><h3>Contractors</h3><span>1,100 Pros</span>
+          <div class="category-icon">🏗️</div><h3>Contractors</h3><span>100 Pros</span>
         </div>
         <div class="category-card" onclick="searchCategory('Realtor')">
-          <div class="category-icon">🏡</div><h3>Realtors</h3><span>1,240 Pros</span>
+          <div class="category-icon">🏡</div><h3>Realtors</h3><span>100 Pros</span>
         </div>
         <div class="category-card" onclick="searchCategory('Roofer')">
-          <div class="category-icon">🏠</div><h3>Roofers</h3><span>520 Pros</span>
+          <div class="category-icon">🏠</div><h3>Roofers</h3><span>100 Pros</span>
         </div>
         <div class="category-card" onclick="searchCategory('Painter')">
-          <div class="category-icon">🎨</div><h3>Painters</h3><span>640 Pros</span>
+          <div class="category-icon">🎨</div><h3>Painters</h3><span>100 Pros</span>
         </div>
         <div class="category-card" onclick="searchCategory('HVAC')">
-          <div class="category-icon">❄️</div><h3>HVAC</h3><span>380 Pros</span>
+          <div class="category-icon">❄️</div><h3>HVAC</h3><span>100 Pros</span>
         </div>
         <div class="category-card" onclick="searchCategory('Landscaper')">
-          <div class="category-icon">🌿</div><h3>Landscaping</h3><span>450 Pros</span>
+          <div class="category-icon">🌿</div><h3>Landscaping</h3><span>100 Pros</span>
         </div>
       </div>
     </div>
@@ -162,99 +162,101 @@
     <div class="container">
       <div class="section-header fade-up">
         <h2 class="section-title">Featured Professionals</h2>
-        <div class="filter-tabs">
-          <button class="filter-tab active" onclick="switchTab(this)">All</button>
-          <button class="filter-tab" onclick="switchTab(this)">Contractors</button>
-          <button class="filter-tab" onclick="switchTab(this)">Realtors</button>
-          <button class="filter-tab" onclick="switchTab(this)">Services</button>
+        <div class="filter-tabs-wrap">
+          <div class="filter-tabs">
+            <button class="filter-tab active" onclick="switchTab(this)">All</button>
+            <button class="filter-tab" onclick="switchTab(this)">Contractors</button>
+            <button class="filter-tab" onclick="switchTab(this)">Realtors</button>
+            <button class="filter-tab" onclick="switchTab(this)">Services</button>
+          </div>
         </div>
       </div>
       <div class="listings-grid fade-up" id="listingsGrid">
         <div class="listing-card">
           <div class="listing-card-img">
-            <img src="images/contractor-1.png" alt="Mike's Construction">
+            <img src="images/contractor-1.png" alt="Caribbean Builders Group">
             <span class="listing-badge verified"><i class="fas fa-check-circle"></i> Verified</span>
           </div>
           <div class="listing-card-body">
             <div class="listing-card-category">General Contractor</div>
-            <div class="listing-card-name">Mike's Construction & Remodeling</div>
-            <div class="listing-card-location"><i class="fas fa-location-dot"></i> Houston, TX</div>
+            <div class="listing-card-name">Caribbean Builders Group</div>
+            <div class="listing-card-location"><i class="fas fa-location-dot"></i> George Town, Grand Cayman</div>
             <div class="listing-card-footer">
-              <span class="listing-stat"><strong>156</strong> Jobs</span>
-              <span class="listing-stat"><strong>8</strong> Years</span>
+              <span class="listing-stat"><strong>234</strong> Jobs</span>
+              <span class="listing-stat"><strong>15</strong> Years</span>
             </div>
           </div>
         </div>
         <div class="listing-card">
           <div class="listing-card-img">
-            <img src="images/realtor-1.png" alt="Sarah Williams">
+            <img src="images/realtor-1.png" alt="Cayman Luxury Realty">
             <span class="listing-badge"><i class="fas fa-gem"></i> Featured</span>
           </div>
           <div class="listing-card-body">
-            <div class="listing-card-category">Real Estate Agent</div>
-            <div class="listing-card-name">Sarah Williams Luxury Realty</div>
-            <div class="listing-card-location"><i class="fas fa-location-dot"></i> Dallas, TX</div>
+            <div class="listing-card-category">Realtor</div>
+            <div class="listing-card-name">Cayman Luxury Realty</div>
+            <div class="listing-card-location"><i class="fas fa-location-dot"></i> George Town, Grand Cayman</div>
             <div class="listing-card-footer">
-              <span class="listing-stat"><strong>320</strong> Sales</span>
+              <span class="listing-stat"><strong>456</strong> Sales</span>
+              <span class="listing-stat"><strong>20</strong> Years</span>
+            </div>
+          </div>
+        </div>
+        <div class="listing-card">
+          <div class="listing-card-img">
+            <img src="images/electrician-1.png" alt="CaymanVolt Electric">
+            <span class="listing-badge verified"><i class="fas fa-check-circle"></i> Verified</span>
+          </div>
+          <div class="listing-card-body">
+            <div class="listing-card-category">Electrician</div>
+            <div class="listing-card-name">CaymanVolt Electric</div>
+            <div class="listing-card-location"><i class="fas fa-location-dot"></i> George Town, Grand Cayman</div>
+            <div class="listing-card-footer">
+              <span class="listing-stat"><strong>203</strong> Jobs</span>
+              <span class="listing-stat"><strong>11</strong> Years</span>
+            </div>
+          </div>
+        </div>
+        <div class="listing-card">
+          <div class="listing-card-img">
+            <img src="images/plumber-1.png" alt="AquaCare Plumbing">
+          </div>
+          <div class="listing-card-body">
+            <div class="listing-card-category">Plumber</div>
+            <div class="listing-card-name">AquaCare Plumbing Services</div>
+            <div class="listing-card-location"><i class="fas fa-location-dot"></i> Savannah, Grand Cayman</div>
+            <div class="listing-card-footer">
+              <span class="listing-stat"><strong>210</strong> Jobs</span>
               <span class="listing-stat"><strong>12</strong> Years</span>
             </div>
           </div>
         </div>
         <div class="listing-card">
           <div class="listing-card-img">
-            <img src="images/electrician-1.png" alt="Volt Electric">
-            <span class="listing-badge verified"><i class="fas fa-check-circle"></i> Verified</span>
-          </div>
-          <div class="listing-card-body">
-            <div class="listing-card-category">Electrician</div>
-            <div class="listing-card-name">Volt Electric Solutions</div>
-            <div class="listing-card-location"><i class="fas fa-location-dot"></i> San Antonio, TX</div>
-            <div class="listing-card-footer">
-              <span class="listing-stat"><strong>89</strong> Jobs</span>
-              <span class="listing-stat"><strong>5</strong> Years</span>
-            </div>
-          </div>
-        </div>
-        <div class="listing-card">
-          <div class="listing-card-img">
-            <img src="images/plumber-1.png" alt="AquaFix">
-          </div>
-          <div class="listing-card-body">
-            <div class="listing-card-category">Plumber</div>
-            <div class="listing-card-name">AquaFix Plumbing Services</div>
-            <div class="listing-card-location"><i class="fas fa-location-dot"></i> Austin, TX</div>
-            <div class="listing-card-footer">
-              <span class="listing-stat"><strong>210</strong> Jobs</span>
-              <span class="listing-stat"><strong>10</strong> Years</span>
-            </div>
-          </div>
-        </div>
-        <div class="listing-card">
-          <div class="listing-card-img">
-            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=300&fit=crop" alt="Premier Roofing">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=300&fit=crop" alt="Hurricane Shield Roofing">
             <span class="listing-badge verified"><i class="fas fa-check-circle"></i> Verified</span>
           </div>
           <div class="listing-card-body">
             <div class="listing-card-category">Roofer</div>
-            <div class="listing-card-name">Texas Premier Roofing</div>
-            <div class="listing-card-location"><i class="fas fa-location-dot"></i> Fort Worth, TX</div>
+            <div class="listing-card-name">Hurricane Shield Roofing</div>
+            <div class="listing-card-location"><i class="fas fa-location-dot"></i> West Bay, Grand Cayman</div>
             <div class="listing-card-footer">
-              <span class="listing-stat"><strong>74</strong> Jobs</span>
-              <span class="listing-stat"><strong>6</strong> Years</span>
+              <span class="listing-stat"><strong>198</strong> Jobs</span>
+              <span class="listing-stat"><strong>12</strong> Years</span>
             </div>
           </div>
         </div>
         <div class="listing-card">
           <div class="listing-card-img">
-            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop" alt="GreenScape">
+            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop" alt="Cayman Green Landscaping">
           </div>
           <div class="listing-card-body">
             <div class="listing-card-category">Landscaping</div>
-            <div class="listing-card-name">GreenScape Pro Landscaping</div>
-            <div class="listing-card-location"><i class="fas fa-location-dot"></i> Plano, TX</div>
+            <div class="listing-card-name">Cayman Green Landscaping</div>
+            <div class="listing-card-location"><i class="fas fa-location-dot"></i> George Town, Grand Cayman</div>
             <div class="listing-card-footer">
-              <span class="listing-stat"><strong>132</strong> Jobs</span>
-              <span class="listing-stat"><strong>4</strong> Years</span>
+              <span class="listing-stat"><strong>189</strong> Jobs</span>
+              <span class="listing-stat"><strong>10</strong> Years</span>
             </div>
           </div>
         </div>
@@ -275,8 +277,8 @@
       <div class="fade-up">
         <div class="job-card">
           <div class="job-info">
-            <div class="job-title">Kitchen Remodel — Full Gut Renovation</div>
-            <div class="job-meta"><span><i class="fas fa-location-dot"></i> Houston, TX</span><span><i class="fas fa-dollar-sign"></i> $15K–$25K</span><span><i class="fas fa-clock"></i> 2 days ago</span></div>
+            <div class="job-title">Villa Renovation — Full Interior Remodel</div>
+            <div class="job-meta"><span><i class="fas fa-location-dot"></i> Seven Mile Beach</span><span><i class="fas fa-dollar-sign"></i> CI$20K–CI$35K</span><span><i class="fas fa-clock"></i> 2 days ago</span></div>
           </div>
           <div class="job-actions">
             <span class="bid-count"><strong>7</strong> bids</span>
@@ -285,8 +287,8 @@
         </div>
         <div class="job-card">
           <div class="job-info">
-            <div class="job-title">Roof Replacement — 2,400 sq ft Ranch</div>
-            <div class="job-meta"><span><i class="fas fa-location-dot"></i> Dallas, TX</span><span><i class="fas fa-dollar-sign"></i> $8K–$14K</span><span><i class="fas fa-clock"></i> 5 hours ago</span></div>
+            <div class="job-title">Hurricane-Proof Roof Replacement — Waterfront</div>
+            <div class="job-meta"><span><i class="fas fa-location-dot"></i> West Bay</span><span><i class="fas fa-dollar-sign"></i> CI$12K–CI$18K</span><span><i class="fas fa-clock"></i> 5 hours ago</span></div>
           </div>
           <div class="job-actions">
             <span class="bid-count"><strong>3</strong> bids</span>
@@ -295,8 +297,8 @@
         </div>
         <div class="job-card">
           <div class="job-info">
-            <div class="job-title">Electrical Panel Upgrade — 200 AMP</div>
-            <div class="job-meta"><span><i class="fas fa-location-dot"></i> Austin, TX</span><span><i class="fas fa-dollar-sign"></i> $2.5K–$4K</span><span><i class="fas fa-clock"></i> 1 day ago</span></div>
+            <div class="job-title">Electrical Panel Upgrade — Commercial Property</div>
+            <div class="job-meta"><span><i class="fas fa-location-dot"></i> George Town</span><span><i class="fas fa-dollar-sign"></i> CI$3K–CI$6K</span><span><i class="fas fa-clock"></i> 1 day ago</span></div>
           </div>
           <div class="job-actions">
             <span class="bid-count"><strong>12</strong> bids</span>
@@ -312,7 +314,7 @@
     <div class="container">
       <div class="cta-banner fade-up">
         <h2>Ready to Get Started?</h2>
-        <p>List your business for free and reach thousands of local customers.</p>
+        <p>List your business for free and reach customers across the Cayman Islands.</p>
         <button class="btn btn-lg" onclick="if(requireAuth('list your business')) openModal('postJobModal')">List Your Business <i class="fas fa-arrow-right"></i></button>
       </div>
     </div>
@@ -324,33 +326,24 @@
       <div class="footer-inner">
         <div class="footer-brand">
           <div class="logo"><div class="logo-icon"><i class="fas fa-compass"></i></div>ProFindr</div>
-          <p>Connecting homeowners with trusted local professionals since 2025.</p>
+          <p>Connecting homeowners with trusted local professionals across the Cayman Islands since 2025.</p>
         </div>
         <div class="footer-links">
           <div class="footer-col">
             <h4>Platform</h4>
-            <ul>
-              <li><a href="#">Browse Pros</a></li>
-              <li><a href="#">Post a Job</a></li>
-              <li><a href="#">List Your Business</a></li>
-            </ul>
+            <ul><li><a href="#">Browse Pros</a></li><li><a href="#">Post a Job</a></li><li><a href="#">List Your Business</a></li></ul>
           </div>
           <div class="footer-col">
             <h4>Company</h4>
-            <ul>
-              <li><a href="#">About</a></li>
-              <li><a href="#">Privacy Policy</a></li>
-              <li><a href="#">Terms</a></li>
-              <li><a href="#">Contact</a></li>
-            </ul>
+            <ul><li><a href="#">About</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms</a></li><li><a href="#">Contact</a></li></ul>
           </div>
         </div>
       </div>
       <div class="footer-disclaimer">
-        <strong>DISCLAIMER:</strong> All service providers listed on this platform are independent advertisers and have not been vetted or verified by ProFindr. Users are responsible for conducting their own due diligence. All transactions are between users and providers.
+        <strong>DISCLAIMER:</strong> All service providers listed on this platform are independent advertisers and have not been vetted or verified by ProFindr. Users are responsible for conducting their own due diligence. ProFindr operates in the Cayman Islands.
       </div>
       <div class="footer-bottom">
-        <span>© 2026 ProFindr. All rights reserved.</span>
+        <span>&copy; 2026 ProFindr. All rights reserved. Cayman Islands.</span>
         <div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Terms</a></div>
       </div>
     </div>
@@ -370,7 +363,6 @@
       </div>
     </div>
 
-    <!-- Auth gate -->
     <div class="ai-auth-gate" id="aiAuthGate" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px;">
       <i class="fas fa-lock"></i>
       <h3>Login Required</h3>
@@ -379,15 +371,14 @@
       <p style="margin-top:8px;font-size:12px;color:var(--text-muted)">Already have an account? <a href="#" style="color:var(--primary);font-weight:600" onclick="openModal('loginModal')">Log In</a></p>
     </div>
 
-    <!-- Chat content (hidden until logged in) -->
     <div id="aiChatContent" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
       <div class="ai-chat-messages" id="aiMessages">
         <div class="ai-msg bot">
-          👋 Hi! I'm your ProFindr assistant powered by AI. Tell me what you need — like <strong>"Find 2 plumbers near me"</strong> — and I'll find the right professional with their contact info.
+          👋 Hi! I'm your ProFindr AI assistant. Tell me what you need — like <strong>"I need a plumber"</strong> — and I'll ask for your location to find the best professionals near you with their contact info.
           <br><br>
-          <span class="suggestion" onclick="aiSuggestion('Find a plumber near me')">🔧 Plumber</span>
-          <span class="suggestion" onclick="aiSuggestion('Find an electrician near me')">⚡ Electrician</span>
-          <span class="suggestion" onclick="aiSuggestion('Find a contractor near me')">🏗️ Contractor</span>
+          <span class="suggestion" onclick="aiSuggestion('I need a plumber')">🔧 Plumber</span>
+          <span class="suggestion" onclick="aiSuggestion('I need an electrician')">⚡ Electrician</span>
+          <span class="suggestion" onclick="aiSuggestion('I need a contractor')">🏗️ Contractor</span>
         </div>
       </div>
       <div class="ai-chat-input">
@@ -398,26 +389,15 @@
   </div>
 
   <!-- ===== MODALS ===== -->
-
-  <!-- Signup -->
   <div class="modal-overlay" id="signupModal">
     <div class="modal">
       <button class="modal-close" onclick="closeModal('signupModal')"><i class="fas fa-times"></i></button>
       <h2>Create Account</h2>
-      <p class="modal-sub">Sign up to search, post jobs, and use AI assistant.</p>
+      <p class="modal-sub">Sign up to post jobs, submit bids, and use AI assistant.</p>
       <form onsubmit="handleSignup(event)">
-        <div class="form-field">
-          <label>Full Name</label>
-          <input type="text" id="signupName" placeholder="John Doe" required>
-        </div>
-        <div class="form-field">
-          <label>Email</label>
-          <input type="email" id="signupEmail" placeholder="you@email.com" required>
-        </div>
-        <div class="form-field">
-          <label>Password</label>
-          <input type="password" id="signupPassword" placeholder="Min 6 characters" minlength="6" required>
-        </div>
+        <div class="form-field"><label>Full Name</label><input type="text" id="signupName" placeholder="John Doe" required></div>
+        <div class="form-field"><label>Email</label><input type="email" id="signupEmail" placeholder="you@email.com" required></div>
+        <div class="form-field"><label>Password</label><input type="password" id="signupPassword" placeholder="Min 6 characters" minlength="6" required></div>
         <div class="form-error" id="signupError"></div>
         <button type="submit" class="btn btn-primary">Create Account</button>
       </form>
@@ -427,21 +407,14 @@
     </div>
   </div>
 
-  <!-- Login -->
   <div class="modal-overlay" id="loginModal">
     <div class="modal">
       <button class="modal-close" onclick="closeModal('loginModal')"><i class="fas fa-times"></i></button>
       <h2>Welcome Back</h2>
       <p class="modal-sub">Log in to access all features.</p>
       <form onsubmit="handleLogin(event)">
-        <div class="form-field">
-          <label>Email</label>
-          <input type="email" id="loginEmail" placeholder="you@email.com" required>
-        </div>
-        <div class="form-field">
-          <label>Password</label>
-          <input type="password" id="loginPassword" placeholder="••••••••" required>
-        </div>
+        <div class="form-field"><label>Email</label><input type="email" id="loginEmail" placeholder="you@email.com" required></div>
+        <div class="form-field"><label>Password</label><input type="password" id="loginPassword" placeholder="••••••••" required></div>
         <div class="form-error" id="loginError"></div>
         <button type="submit" class="btn btn-primary">Log In</button>
       </form>
@@ -451,30 +424,29 @@
     </div>
   </div>
 
-  <!-- Post Job -->
   <div class="modal-overlay" id="postJobModal">
     <div class="modal">
       <button class="modal-close" onclick="closeModal('postJobModal')"><i class="fas fa-times"></i></button>
       <h2>Post a Job</h2>
-      <p class="modal-sub">Describe your project and get bids from local pros.</p>
+      <p class="modal-sub">Describe your project and get bids from local Cayman Islands pros.</p>
       <form onsubmit="handlePostJob(event)">
-        <div class="form-field"><label>Job Title</label><input type="text" placeholder="e.g. Kitchen Remodel" required></div>
-        <div class="form-field"><label>Category</label><select><option>General Contractor</option><option>Plumber</option><option>Electrician</option><option>Roofer</option><option>HVAC</option><option>Painter</option><option>Landscaping</option><option>Other</option></select></div>
-        <div class="form-field"><label>Budget Range</label><input type="text" placeholder="e.g. $5,000 – $10,000"></div>
+        <div class="form-field"><label>Job Title</label><input type="text" placeholder="e.g. Villa Renovation" required></div>
+        <div class="form-field"><label>Category</label><select><option>General Contractor</option><option>Plumber</option><option>Electrician</option><option>Roofer</option><option>HVAC</option><option>Painter</option><option>Landscaping</option><option>Realtor</option><option>Other</option></select></div>
+        <div class="form-field"><label>Budget Range (CI$)</label><input type="text" placeholder="e.g. CI$5,000 – CI$10,000"></div>
+        <div class="form-field"><label>Location</label><select><option>George Town</option><option>West Bay</option><option>Seven Mile Beach</option><option>Bodden Town</option><option>East End</option><option>North Side</option><option>Savannah</option><option>Prospect</option><option>Camana Bay</option><option>Red Bay</option><option>South Sound</option><option>Newlands</option><option>Cayman Brac</option><option>Little Cayman</option></select></div>
         <div class="form-field"><label>Description</label><textarea rows="3" placeholder="Describe your project..."></textarea></div>
         <button type="submit" class="btn btn-primary">Post Job</button>
       </form>
     </div>
   </div>
 
-  <!-- Bid -->
   <div class="modal-overlay" id="bidModal">
     <div class="modal">
       <button class="modal-close" onclick="closeModal('bidModal')"><i class="fas fa-times"></i></button>
       <h2>Submit a Bid</h2>
       <p class="modal-sub">Tell the homeowner about your offer.</p>
       <form onsubmit="handleBid(event)">
-        <div class="form-field"><label>Bid Amount</label><input type="text" placeholder="e.g. $12,500" required></div>
+        <div class="form-field"><label>Bid Amount (CI$)</label><input type="text" placeholder="e.g. CI$12,500" required></div>
         <div class="form-field"><label>Timeline</label><input type="text" placeholder="e.g. 2–3 weeks"></div>
         <div class="form-field"><label>Message</label><textarea rows="3" placeholder="Why should they choose you?"></textarea></div>
         <button type="submit" class="btn btn-primary">Submit Bid</button>
