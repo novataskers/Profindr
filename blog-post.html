@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ProFindr Blog | Article</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .article-hero {
+      padding: calc(var(--header-height) + 64px) 0 48px;
+      text-align: center;
+    }
+    .article-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-50);
+      margin-bottom: 24px;
+    }
+    .article-title {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+      max-width: 800px;
+      margin: 0 auto 24px;
+    }
+    .article-meta {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    .article-meta span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .article-media {
+      max-width: 960px;
+      margin: 0 auto 48px;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+    }
+    .article-media img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      display: block;
+    }
+    .article-media iframe {
+      width: 100%;
+      height: 540px;
+      border: none;
+      display: block;
+    }
+    .article-content {
+      max-width: 680px;
+      margin: 0 auto 80px;
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--text-secondary);
+    }
+    .article-content p {
+      margin-bottom: 24px;
+    }
+    /* Simple loader state */
+    #contentError { display: none; text-align: center; padding: 100px 0; font-size: 18px; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header scrolled" id="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><i class="fas fa-compass"></i></div>
+        ProFindr
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#categories">Browse</a>
+        <a href="index.html#jobs">Jobs</a>
+        <a href="blog.html" style="color:var(--primary)">Blog</a>
+        <a href="leftovers.html">Leftovers</a>
+        <a href="post-job.html">Post a Job</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle dark mode">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="btn btn-primary btn-sm" onclick="if(requireAuth('write a blog post')) openModal('postBlogModal')"><i class="fas fa-pen"></i> Write Post</button>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MOBILE NAV ===== -->
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-inner">
+      <button class="mobile-nav-close" onclick="toggleMobileMenu()"><i class="fas fa-times"></i></button>
+      <a href="index.html#categories" class="mobile-nav-link">Browse</a>
+      <a href="index.html#jobs" class="mobile-nav-link">Jobs</a>
+      <a href="blog.html" class="mobile-nav-link" style="color:var(--primary)">Blog</a>
+      <a href="leftovers.html" class="mobile-nav-link">Leftovers</a>
+      <a href="post-job.html" class="mobile-nav-link">Post a Job</a>
+      <div style="margin-top:24px;">
+        <button class="btn btn-primary" style="width:100%" onclick="if(requireAuth('write a blog post')){openModal('postBlogModal');toggleMobileMenu();}"><i class="fas fa-pen"></i> Write a Post</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="contentError">
+    <i class="fas fa-search" style="font-size: 48px; margin-bottom: 24px; display:block"></i>
+    Blog post not found or may have been removed.<br>
+    <a href="blog.html" class="btn btn-primary" style="margin-top: 24px;">Back to Blog</a>
+  </div>
+
+  <div id="articleData" style="display:none;">
+    <!-- ===== PAGE HERO ===== -->
+    <section class="article-hero">
+      <div class="container fade-up">
+        <div class="article-tag" id="elTag"></div>
+        <h1 class="article-title" id="elTitle"></h1>
+        <div class="article-meta">
+          <span><i class="fas fa-calendar"></i> <span id="elDate"></span></span>
+          <span><i class="fas fa-clock"></i> <span id="elTime"></span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MEDIA ===== -->
+    <div class="container fade-up" style="animation-delay: 0.1s">
+      <div class="article-media" id="elMedia">
+        <!-- populated via js -->
+      </div>
+    </div>
+
+    <!-- ===== CONTENT ===== -->
+    <section class="article-content fade-up" style="animation-delay: 0.2s" id="elContent">
+    </section>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="justify-content:center">
+        <span>&copy; 2026 ProFindr. All rights reserved. Cayman Islands.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    (function(){
+      const saved = localStorage.getItem('pf_theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+      else if (window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+      }
+    })();
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('pf_theme', next);
+      const btn = document.getElementById('themeToggle');
+      if (btn) btn.innerHTML = next === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    }
+
+    // Fade in
+    document.body.style.opacity = '0';
+    requestAnimationFrame(() => {
+      document.body.style.transition = 'opacity 0.4s ease';
+      document.body.style.opacity = '1';
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      const blogs = initBlogs();
+      const post = id ? blogs.find(b => String(b.id).trim() === String(id).trim()) : null;
+
+      if(!post) {
+        document.getElementById('contentError').style.display = 'block';
+      } else {
+        document.getElementById('articleData').style.display = 'block';
+        document.getElementById('elTag').textContent = post.category;
+        document.getElementById('elTitle').textContent = post.title;
+        document.getElementById('elDate').textContent = post.date;
+        document.getElementById('elTime').textContent = post.readTime;
+        
+        let formattedContent = post.content.split('\n').filter(p => p.trim() !== '').map(p => `<p>${p}</p>`).join('');
+        document.getElementById('elContent').innerHTML = `<p style="font-size:20px; color:var(--text); font-weight:500; margin-bottom:32px;">${post.excerpt}</p>${formattedContent}`;
+        
+        const mediaContainer = document.getElementById('elMedia');
+        if (post.video) {
+          if (post.video.includes('youtube.com') || post.video.includes('youtu.be')) {
+            let embedStr = post.video;
+            if (embedStr.includes('watch?v=')) embedStr = embedStr.replace('watch?v=', 'embed/');
+            if (embedStr.includes('youtu.be/')) embedStr = embedStr.replace('youtu.be/', 'youtube.com/embed/');
+            mediaContainer.innerHTML = `<iframe src="${embedStr}" allowfullscreen></iframe>`;
+          } else {
+            // Blob or other raw video url
+            mediaContainer.innerHTML = `<video src="${post.video}" controls style="width:100%; max-height:500px; display:block; object-fit:contain; background:#000;"></video>`;
+          }
+        } else {
+          mediaContainer.innerHTML = `<img src="${post.img}" alt="${post.title}">`;
+        }
+      }
+    });
+  </script>
+</body>
+</html>

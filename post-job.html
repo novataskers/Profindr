@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Post Your Job — ProFindr | Cayman Islands</title>
+  <meta name="description" content="Post your building, renovation, or home improvement project on ProFindr. Get competitive bids from local Cayman Islands service providers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header scrolled" id="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><i class="fas fa-compass"></i></div>
+        ProFindr
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#categories">Browse</a>
+        <a href="index.html#jobs">Jobs</a>
+        <a href="blog.html">Blog</a>
+        <a href="leftovers.html">Leftovers</a>
+        <a href="post-job.html" style="color:var(--primary)">Post a Job</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle dark mode">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MOBILE NAV ===== -->
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-inner">
+      <button class="mobile-nav-close" onclick="toggleMobileMenu()"><i class="fas fa-times"></i></button>
+      <a href="index.html#categories" class="mobile-nav-link">Browse</a>
+      <a href="index.html#jobs" class="mobile-nav-link">Jobs</a>
+      <a href="blog.html" class="mobile-nav-link">Blog</a>
+      <a href="leftovers.html" class="mobile-nav-link">Leftovers</a>
+      <a href="post-job.html" class="mobile-nav-link" style="color:var(--primary)">Post a Job</a>
+    </div>
+  </div>
+
+  <!-- ===== PAGE HERO ===== -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>Post Your <span class="highlight">Job</span></h1>
+      <p>Describe your project and get competitive bids from local Cayman Islands service providers.</p>
+    </div>
+  </section>
+
+  <!-- ===== CONTENT ===== -->
+  <section class="page-content">
+    <div class="container">
+      <div class="post-job-layout">
+        <!-- Main Form -->
+        <div class="post-job-form-card">
+          <h2>Project Details</h2>
+          <p class="modal-sub">Fill out the details below. The more info you provide, the better bids you'll receive.</p>
+          <form onsubmit="handlePostJobPage(event)">
+            <div class="form-field">
+              <label>Job Title</label>
+              <input type="text" placeholder="e.g. Villa Renovation — Full Interior Remodel" required>
+            </div>
+
+            <div class="form-field">
+              <label>Category</label>
+              <select required>
+                <option value="">Select a category...</option>
+                <option>General Contractor</option>
+                <option>Plumber</option>
+                <option>Electrician</option>
+                <option>Roofer</option>
+                <option>HVAC Technician</option>
+                <option>Painter</option>
+                <option>Landscaper</option>
+                <option>Realtor</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label>Budget Range (CI$)</label>
+              <input type="text" placeholder="e.g. CI$5,000 – CI$10,000">
+            </div>
+
+            <div class="form-field">
+              <label>Location</label>
+              <select required>
+                <option value="">Select your location...</option>
+                <option>George Town</option>
+                <option>West Bay</option>
+                <option>Seven Mile Beach</option>
+                <option>Bodden Town</option>
+                <option>East End</option>
+                <option>North Side</option>
+                <option>Savannah</option>
+                <option>Prospect</option>
+                <option>Camana Bay</option>
+                <option>Red Bay</option>
+                <option>South Sound</option>
+                <option>Newlands</option>
+                <option>Cayman Brac</option>
+                <option>Little Cayman</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label>Address / Specific Location</label>
+              <input type="text" placeholder="e.g. 123 Smith Road, George Town">
+            </div>
+
+            <div class="form-field">
+              <label>Desired Timeline</label>
+              <select>
+                <option value="">Select timeline...</option>
+                <option>ASAP / Emergency</option>
+                <option>Within 1 week</option>
+                <option>Within 2 weeks</option>
+                <option>Within 1 month</option>
+                <option>Within 3 months</option>
+                <option>Flexible / No Rush</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label>Project Description</label>
+              <textarea rows="5" placeholder="Describe your project in detail: What work needs to be done? What materials are needed? Any special requirements or preferences? The more detail you provide, the more accurate bids you'll receive." required></textarea>
+            </div>
+
+            <div class="form-field">
+              <label>Your Name</label>
+              <input type="text" placeholder="Full name" required>
+            </div>
+
+            <div class="form-field">
+              <label>Contact Email</label>
+              <input type="email" placeholder="you@email.com" required>
+            </div>
+
+            <div class="form-field">
+              <label>Contact Phone</label>
+              <input type="tel" placeholder="(345) 600-0000">
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top:8px"><i class="fas fa-paper-plane"></i> Post Job</button>
+          </form>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="post-job-sidebar">
+          <div class="tip-card">
+            <h3><i class="fas fa-lightbulb"></i> Tips for a Great Job Post</h3>
+            <ul>
+              <li><i class="fas fa-check"></i> Be specific about the scope of work — mention rooms, square footage, or dimensions</li>
+              <li><i class="fas fa-check"></i> Include your preferred timeline and any deadlines</li>
+              <li><i class="fas fa-check"></i> Set a realistic budget range to attract serious bids</li>
+              <li><i class="fas fa-check"></i> Mention if permits or inspections are needed</li>
+              <li><i class="fas fa-check"></i> Describe your property type (villa, condo, commercial)</li>
+              <li><i class="fas fa-check"></i> Note any access restrictions or scheduling preferences</li>
+            </ul>
+          </div>
+
+          <div class="tip-card">
+            <h3><i class="fas fa-shield-halved"></i> How It Works</h3>
+            <ul>
+              <li><i class="fas fa-check"></i> <strong>Post your job</strong> with project details and budget</li>
+              <li><i class="fas fa-check"></i> <strong>Receive bids</strong> from local service providers</li>
+              <li><i class="fas fa-check"></i> <strong>Compare & choose</strong> the best contractor</li>
+              <li><i class="fas fa-check"></i> <strong>Get the work done</strong> by a local pro</li>
+            </ul>
+          </div>
+
+          <div class="tip-card" style="background:linear-gradient(135deg,var(--primary),var(--primary-dark));border:none;color:#fff;">
+            <h3 style="color:#fff"><i class="fas fa-star" style="color:#FBBF24"></i> Free to Post</h3>
+            <p style="font-size:13px;line-height:1.6;opacity:0.85;margin:0;">Posting a job on ProFindr is completely free. There are no hidden fees or commissions. Connect directly with service providers.</p>
+          </div>
+
+          <!-- Disclaimer -->
+          <div class="disclaimer-banner-inner" style="padding:16px;border-radius:12px;">
+            <div class="disclaimer-icon" style="width:32px;height:32px;font-size:14px;"><i class="fas fa-triangle-exclamation"></i></div>
+            <div class="disclaimer-content">
+              <p style="font-size:11px;line-height:1.6;">Service providers who respond to your job posting are independent and have <strong>not been vetted</strong> by ProFindr. Always check references and verify credentials before hiring.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="logo"><div class="logo-icon"><i class="fas fa-compass"></i></div>ProFindr</div>
+          <p>Connecting homeowners with local service providers across the Cayman Islands since 2025.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Platform</h4>
+            <ul><li><a href="index.html#categories">Browse Providers</a></li><li><a href="post-job.html">Post a Job</a></li><li><a href="index.html#listYourself">List Your Business</a></li><li><a href="leftovers.html">Leftovers</a></li></ul>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul><li><a href="#">About</a></li><li><a href="blog.html">Blog</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms</a></li></ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-disclaimer">
+        <strong>DISCLAIMER:</strong> All service providers on ProFindr are independent and have not been vetted or verified. Users should conduct their own due diligence before engaging any provider.
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 ProFindr. All rights reserved. Cayman Islands.</span>
+        <div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Terms</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    // Theme init for subpages
+    (function(){
+      const saved = localStorage.getItem('pf_theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+      else if (window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+      }
+    })();
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('pf_theme', next);
+      const btn = document.getElementById('themeToggle');
+      if (btn) btn.innerHTML = next === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    }
+
+    // Fade in
+    document.body.style.opacity = '0';
+    requestAnimationFrame(() => {
+      document.body.style.transition = 'opacity 0.4s ease';
+      document.body.style.opacity = '1';
+    });
+  </script>
+</body>
+</html>

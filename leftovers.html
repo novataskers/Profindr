@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Leftovers — Sell or Donate Building Materials | ProFindr</title>
+  <meta name="description" content="Buy, sell, or donate leftover building materials in the Cayman Islands. Find discounted lumber, tiles, paint, tools, and more from local projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header scrolled" id="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><i class="fas fa-compass"></i></div>
+        ProFindr
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#categories">Browse</a>
+        <a href="index.html#jobs">Jobs</a>
+        <a href="blog.html">Blog</a>
+        <a href="leftovers.html" style="color:var(--primary)">Leftovers</a>
+        <a href="post-job.html">Post a Job</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle dark mode">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="btn btn-primary btn-sm" onclick="if(requireAuth('post a listing')) openModal('postLeftoverModal')"><i class="fas fa-plus"></i> Post Listing</button>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MOBILE NAV ===== -->
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-inner">
+      <button class="mobile-nav-close" onclick="toggleMobileMenu()"><i class="fas fa-times"></i></button>
+      <a href="index.html#categories" class="mobile-nav-link">Browse</a>
+      <a href="index.html#jobs" class="mobile-nav-link">Jobs</a>
+      <a href="blog.html" class="mobile-nav-link">Blog</a>
+      <a href="leftovers.html" class="mobile-nav-link" style="color:var(--primary)">Leftovers</a>
+      <a href="post-job.html" class="mobile-nav-link">Post a Job</a>
+      <div style="margin-top:24px;">
+        <button class="btn btn-primary" style="width:100%" onclick="if(requireAuth('post a listing')) { openModal('postLeftoverModal'); toggleMobileMenu(); }"><i class="fas fa-plus"></i> Post a Listing</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PAGE HERO ===== -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>Leftovers <span class="highlight">Marketplace</span></h1>
+      <p>Buy, sell, or donate leftover building materials from your projects. Reduce waste and save money.</p>
+      <button class="btn btn-primary" onclick="if(requireAuth('post a listing')) openModal('postLeftoverModal')"><i class="fas fa-plus"></i> Post a Listing</button>
+    </div>
+  </section>
+
+  <!-- ===== DISCLAIMER ===== -->
+  <section class="disclaimer-banner" style="padding:16px 0">
+    <div class="container">
+      <div class="disclaimer-banner-inner">
+        <div class="disclaimer-icon"><i class="fas fa-triangle-exclamation"></i></div>
+        <div class="disclaimer-content">
+          <p>All listings are submitted by individual users and have <strong>not been verified</strong> by ProFindr. Buyers should inspect items in person before purchasing. ProFindr is not responsible for any transactions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTENT ===== -->
+  <section class="page-content">
+    <div class="container">
+      <!-- Filter Tabs -->
+      <div class="leftovers-filter">
+        <button class="leftover-tab active" onclick="filterLeftovers(this, 'all')">All</button>
+        <button class="leftover-tab" onclick="filterLeftovers(this, 'sale')">For Sale</button>
+        <button class="leftover-tab" onclick="filterLeftovers(this, 'free')">Free</button>
+        <button class="leftover-tab" onclick="filterLeftovers(this, 'donate')">Donation</button>
+      </div>
+
+      <!-- Listings Grid -->
+      <div class="leftovers-grid" id="leftoversGrid">
+        <!-- Lumber -->
+        <div class="leftover-card" data-type="sale" onclick="openLeftoverDetails(this)" data-img="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&h=600&fit=crop" data-tag="For Sale" data-tagclass="sale" data-title="2x4 Pressure-Treated Lumber (32 pieces)" data-detail="📍 George Town · Condition: New · Listed 2 days ago" data-price="CI$180" data-phone="3456001234" data-email="lumber@profindr.ky" data-desc="Leftover 2x4s from a recent decking project. All pressure-treated and perfectly straight. Must take all 32 pieces, pickup near Smith Road.">
+          <div class="leftover-card-img"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=300&fit=crop" alt="Lumber"></div>
+          <div class="leftover-card-body">
+            <span class="leftover-card-tag sale">For Sale</span>
+            <div class="leftover-card-name">2x4 Pressure-Treated Lumber (32 pieces)</div>
+            <div class="leftover-card-detail"><i class="fas fa-location-dot"></i> George Town · Condition: New · Listed 2 days ago</div>
+            <div class="leftover-card-price">CI$180</div>
+          </div>
+        </div>
+
+        <!-- Tiles -->
+        <div class="leftover-card" data-type="sale" onclick="openLeftoverDetails(this)" data-img="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop" data-tag="For Sale" data-tagclass="sale" data-title="Italian Ceramic Floor Tiles (12 boxes)" data-detail="📍 West Bay · Condition: New · Listed 1 day ago" data-price="CI$320" data-phone="3456002345" data-email="tiles@profindr.ky" data-desc="Beautiful large format Italian ceramic tiles. Leftover from a kitchen remodel. 12 boxes total, covering approximately 144 sq ft. Still in original packaging.">
+          <div class="leftover-card-img"><img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400&h=300&fit=crop" alt="Ceramic Tiles"></div>
+          <div class="leftover-card-body">
+            <span class="leftover-card-tag sale">For Sale</span>
+            <div class="leftover-card-name">Italian Ceramic Floor Tiles (12 boxes)</div>
+            <div class="leftover-card-detail"><i class="fas fa-location-dot"></i> West Bay · Condition: New · Listed 1 day ago</div>
+            <div class="leftover-card-price">CI$320</div>
+          </div>
+        </div>
+
+        <!-- Free Paint -->
+        <div class="leftover-card" data-type="free" onclick="openLeftoverDetails(this)" data-img="https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=800&h=600&fit=crop" data-tag="Free" data-tagclass="free" data-title="Interior Paint — 3 Gallons (Warm White)" data-detail="📍 Seven Mile Beach · Condition: Opened · Listed 3 days ago" data-price="FREE" data-phone="3456003456" data-email="paint@profindr.ky" data-desc="Three partially full 1-gallon buckets of Sherwin Williams warm white matte paint. Almost entirely full as we decided to switch colors midway. Free to whoever can come grab it today.">
+          <div class="leftover-card-img"><img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=400&h=300&fit=crop" alt="Paint Cans"></div>
+          <div class="leftover-card-body">
+            <span class="leftover-card-tag free">Free</span>
+            <div class="leftover-card-name">Interior Paint — 3 Gallons (Warm White)</div>
+            <div class="leftover-card-detail"><i class="fas fa-location-dot"></i> Seven Mile Beach · Condition: Opened · Listed 3 days ago</div>
+            <div class="leftover-card-price free">FREE</div>
+          </div>
+        </div>
+
+        <!-- Plumbing Parts -->
+        <div class="leftover-card" data-type="sale" onclick="openLeftoverDetails(this)" data-img="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=800&h=600&fit=crop" data-tag="For Sale" data-tagclass="sale" data-title="PVC Pipes & Fittings Bundle" data-detail="📍 Bodden Town · Condition: New · Listed 5 days ago" data-price="CI$95" data-phone="3456004567" data-email="plumbing@profindr.ky" data-desc="Large mixed bundle of 1.5 inch and 2 inch PVC piping, along with elbows, connectors, and cement. Bought too much for a pool system repair.">
+          <div class="leftover-card-img"><img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=400&h=300&fit=crop" alt="PVC Pipes"></div>
+          <div class="leftover-card-body">
+            <span class="leftover-card-tag sale">For Sale</span>
+            <div class="leftover-card-name">PVC Pipes & Fittings Bundle</div>
+            <div class="leftover-card-detail"><i class="fas fa-location-dot"></i> Bodden Town · Condition: New · Listed 5 days ago</div>
+            <div class="leftover-card-price">CI$95</div>
+          </div>
+        </div>
+
+        <!-- Donation -->
+        <div class="leftover-card" data-type="donate" onclick="openLeftoverDetails(this)" data-img="https://images.unsplash.com/photo-1504148455328-c376907d081c?w=800&h=600&fit=crop" data-tag="Donation" data-tagclass="donate" data-title="Assorted Hand Tools (Used)" data-detail="📍 Savannah · Condition: Good · Listed 1 week ago" data-price="FREE — Donate" data-phone="3456005678" data-email="tools@profindr.ky" data-desc="A toolbox containing hammers, screwdrivers, wrenches, and some masonry trowels. Upgraded my kit and would love to donate these to an apprentice or someone who needs them.">
+          <div class="leftover-card-img"><img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400&h=300&fit=crop" alt="Tools"></div>
+          <div class="leftover-card-body">
+            <span class="leftover-card-tag donate">Donation</span>
+            <div class="leftover-card-name">Assorted Hand Tools (Used)</div>
+            <div class="leftover-card-detail"><i class="fas fa-location-dot"></i> Savannah · Condition: Good · Listed 1 week ago</div>
+            <div class="leftover-card-price free">FREE — Donate</div>
+          </div>
+        </div>
+
+        <!-- Electrical -->
+        <div class="leftover-card" data-type="sale" onclick="openLeftoverDetails(this)" data-img="https://images.unsplash.com/photo-1555664424-778a1e5e1b48?w=800&h=600&fit=crop" data-tag="For Sale" data-tagclass="sale" data-title="Electrical Wire — 250ft Romex 14/2" data-detail="📍 Prospect · Condition: New · Listed 4 days ago" data-price="CI$75" data-phone="3456006789" data-email="wire@profindr.ky" data-desc="Full unopened spool of 14/2 Romex electrical wire. Bought the wrong gauge by mistake. My loss is your gain.">
+          <div class="leftover-card-img"><img src="https://images.unsplash.com/photo-1555664424-778a1e5e1b48?w=400&h=300&fit=crop" alt="Electrical Wire"></div>
+          <div class="leftover-card-body">
+            <span class="leftover-card-tag sale">For Sale</span>
+            <div class="leftover-card-name">Electrical Wire — 250ft Romex 14/2</div>
+            <div class="leftover-card-detail"><i class="fas fa-location-dot"></i> Prospect · Condition: New · Listed 4 days ago</div>
+            <div class="leftover-card-price">CI$75</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="logo"><div class="logo-icon"><i class="fas fa-compass"></i></div>ProFindr</div>
+          <p>Connecting homeowners with local service providers across the Cayman Islands since 2025.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Platform</h4>
+            <ul><li><a href="index.html#categories">Browse Providers</a></li><li><a href="post-job.html">Post a Job</a></li><li><a href="index.html#listYourself">List Your Business</a></li><li><a href="leftovers.html">Leftovers</a></li></ul>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul><li><a href="#">About</a></li><li><a href="blog.html">Blog</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms</a></li></ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-disclaimer">
+        <strong>DISCLAIMER:</strong> All listings on the Leftovers marketplace are posted by individual users and have not been verified by ProFindr. Buyers should inspect items in person. ProFindr is not responsible for the quality, accuracy, or safety of listed items.
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 ProFindr. All rights reserved. Cayman Islands.</span>
+        <div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Terms</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== POST LEFTOVER MODAL ===== -->
+  <div class="modal-overlay" id="postLeftoverModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('postLeftoverModal')"><i class="fas fa-times"></i></button>
+      <h2>Post a Listing</h2>
+      <p class="modal-sub">List your leftover building materials for sale, free pickup, or donation.</p>
+      <form onsubmit="handlePostLeftover(event)">
+        <div class="form-field"><label>Item Name</label><input type="text" placeholder="e.g. 2x4 Pressure-Treated Lumber" required></div>
+        <div class="form-field">
+          <label>Category</label>
+          <select>
+            <option>Lumber & Wood</option><option>Tiles & Flooring</option><option>Paint & Finishes</option><option>Plumbing Supplies</option><option>Electrical Supplies</option><option>Tools & Equipment</option><option>Roofing Materials</option><option>Hardware & Fasteners</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Listing Type</label>
+          <select>
+            <option>For Sale</option><option>Free Pickup</option><option>Donation</option>
+          </select>
+        </div>
+        <div class="form-field"><label>Price (CI$)</label><input type="text" placeholder="e.g. CI$150 (leave blank if free)"></div>
+        <div class="form-field"><label>Condition</label><select><option>New / Unused</option><option>Like New</option><option>Good</option><option>Fair</option></select></div>
+        <div class="form-field">
+          <label>Location</label>
+          <select>
+            <option>George Town</option><option>West Bay</option><option>Seven Mile Beach</option><option>Bodden Town</option><option>East End</option><option>North Side</option><option>Savannah</option><option>Prospect</option><option>Camana Bay</option><option>Red Bay</option><option>South Sound</option><option>Newlands</option><option>Cayman Brac</option><option>Little Cayman</option>
+          </select>
+        </div>
+        <div class="form-field"><label>Contact Phone</label><input type="tel" placeholder="(345) 600-0000" required></div>
+        <div class="form-field"><label>Contact Email</label><input type="email" placeholder="you@email.com" required></div>
+        <div class="form-field"><label>Description</label><textarea rows="3" placeholder="Describe the item, quantity, dimensions, etc."></textarea></div>
+        <button type="submit" class="btn btn-primary">Post Listing</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== LEFTOVER DETAILS MODAL ===== -->
+  <div class="modal-overlay" id="leftoverDetailsModal">
+    <div class="modal" style="max-width: 600px; padding: 0; max-height: 90vh; overflow-y: auto; position: relative;">
+      <button class="modal-close" onclick="closeModal('leftoverDetailsModal')" style="z-index:10; background: rgba(0,0,0,0.5); color: #fff; top: 12px; right: 12px;"><i class="fas fa-times"></i></button>
+      <img id="detailImg" src="" alt="Item" style="width:100%; height:300px; object-fit:cover; display:block;">
+      <div style="padding: 24px;">
+        <span id="detailTag" class="leftover-card-tag" style="margin-bottom: 12px;"></span>
+        <h2 id="detailTitle" style="margin-top:0; margin-bottom: 8px;"></h2>
+        <div id="detailDetail" style="font-size:14px; color:var(--text-muted); margin-bottom: 16px;"></div>
+        <div id="detailPrice" style="font-size:24px; font-weight:800; color:var(--text); margin-bottom: 16px;"></div>
+        <div style="font-size:15px; color:var(--text); margin-bottom: 32px; line-height: 1.6;" id="detailDesc"></div>
+        
+        <div style="display:flex; gap: 12px; border-top: 1px solid var(--border); padding-top: 20px;">
+          <a href="#" id="detailPhoneBtn" class="btn btn-primary" style="flex:1;"><i class="fas fa-phone"></i> Call Seller</a>
+          <a href="#" id="detailEmailBtn" class="btn btn-outline" style="flex:1;"><i class="fas fa-envelope"></i> Email Seller</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="signupModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('signupModal')"><i class="fas fa-times"></i></button>
+      <h2>Create Account</h2>
+      <p class="modal-sub">Sign up to post jobs, submit bids, and post leftovers.</p>
+      <form onsubmit="handleSignup(event)">
+        <div class="form-field"><label>Full Name</label><input type="text" id="signupName" placeholder="John Doe" required></div>
+        <div class="form-field"><label>Email</label><input type="email" id="signupEmail" placeholder="you@email.com" required></div>
+        <div class="form-field"><label>Password</label><input type="password" id="signupPassword" placeholder="Min 6 characters" minlength="6" required></div>
+        <div class="form-error" id="signupError"></div>
+        <button type="submit" class="btn btn-primary">Create Account</button>
+      </form>
+      <p style="text-align:center;margin-top:14px;font-size:13px;color:var(--text-muted);">
+        Already have an account? <a href="#" style="color:var(--primary);font-weight:600" onclick="closeModal('signupModal');openModal('loginModal')">Log In</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('loginModal')"><i class="fas fa-times"></i></button>
+      <h2>Welcome Back</h2>
+      <p class="modal-sub">Log in to access all features.</p>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-field"><label>Email</label><input type="email" id="loginEmail" placeholder="you@email.com" required></div>
+        <div class="form-field"><label>Password</label><input type="password" id="loginPassword" placeholder="••••••••" required></div>
+        <div class="form-error" id="loginError"></div>
+        <button type="submit" class="btn btn-primary">Log In</button>
+      </form>
+      <p style="text-align:center;margin-top:14px;font-size:13px;color:var(--text-muted);">
+        New here? <a href="#" style="color:var(--primary);font-weight:600" onclick="closeModal('loginModal');openModal('signupModal')">Sign Up</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+  <script>
+    // Theme init for subpages
+    (function(){
+      const saved = localStorage.getItem('pf_theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+      else if (window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+      }
+    })();
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('pf_theme', next);
+      const btn = document.getElementById('themeToggle');
+      if (btn) btn.innerHTML = next === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    }
+
+    function openLeftoverDetails(el) {
+      document.getElementById('detailImg').src = el.dataset.img;
+      
+      const tag = document.getElementById('detailTag');
+      tag.textContent = el.dataset.tag;
+      tag.className = 'leftover-card-tag ' + el.dataset.tagclass;
+
+      document.getElementById('detailTitle').textContent = el.dataset.title;
+      document.getElementById('detailDetail').textContent = el.dataset.detail;
+      document.getElementById('detailPrice').textContent = el.dataset.price;
+      document.getElementById('detailDesc').textContent = el.dataset.desc || "No additional details provided.";
+      
+      document.getElementById('detailPhoneBtn').href = "tel:" + el.dataset.phone;
+      document.getElementById('detailEmailBtn').href = "mailto:" + el.dataset.email;
+
+      openModal('leftoverDetailsModal');
+    }
+
+    function filterLeftovers(el, type) {
+      document.querySelectorAll('.leftover-tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      const cards = document.querySelectorAll('.leftover-card');
+      cards.forEach(card => {
+        if (type === 'all' || card.dataset.type === type) {
+          card.style.display = '';
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(12px)';
+          setTimeout(() => {
+            card.style.transition = 'all 0.3s cubic-bezier(0.16,1,0.3,1)';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+          }, 50);
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Fade in
+    document.body.style.opacity = '0';
+    requestAnimationFrame(() => {
+      document.body.style.transition = 'opacity 0.4s ease';
+      document.body.style.opacity = '1';
+    });
+  </script>
+</body>
+</html>

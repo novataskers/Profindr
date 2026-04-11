@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ProFindr Blog — Home Improvement & Real Estate Insights</title>
+  <meta name="description" content="Read and share articles about home improvement, contracting, real estate, and more in the Cayman Islands.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .blog-page-hero {
+      padding: calc(var(--header-height) + 48px) 0 48px;
+      text-align: center;
+      background: var(--bg-secondary);
+    }
+    .blog-page-hero h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .blog-page-hero p {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 500px;
+      margin: 0 auto 24px;
+    }
+    .blog-page-content {
+      padding: 48px 0 80px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header scrolled" id="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><i class="fas fa-compass"></i></div>
+        ProFindr
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#categories">Browse</a>
+        <a href="index.html#jobs">Jobs</a>
+        <a href="blog.html" style="color:var(--primary)">Blog</a>
+        <a href="leftovers.html">Leftovers</a>
+        <a href="post-job.html">Post a Job</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle dark mode">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="btn btn-primary btn-sm" onclick="if(requireAuth('write a blog post')) openModal('postBlogModal')"><i class="fas fa-pen"></i> Write Post</button>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MOBILE NAV ===== -->
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-inner">
+      <button class="mobile-nav-close" onclick="toggleMobileMenu()"><i class="fas fa-times"></i></button>
+      <a href="index.html#categories" class="mobile-nav-link">Browse</a>
+      <a href="index.html#jobs" class="mobile-nav-link">Jobs</a>
+      <a href="blog.html" class="mobile-nav-link" style="color:var(--primary)">Blog</a>
+      <a href="leftovers.html" class="mobile-nav-link">Leftovers</a>
+      <a href="post-job.html" class="mobile-nav-link">Post a Job</a>
+      <div style="margin-top:24px;">
+        <button class="btn btn-primary" style="width:100%" onclick="if(requireAuth('write a blog post')) { openModal('postBlogModal'); toggleMobileMenu(); }"><i class="fas fa-pen"></i> Write a Post</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PAGE HERO ===== -->
+  <section class="blog-page-hero">
+    <div class="container">
+      <h1>The ProFindr <span class="highlight">Blog</span></h1>
+      <p>Insights, tips, and stories from the Cayman Islands community.</p>
+      <button class="btn btn-primary" onclick="if(requireAuth('write a blog post')) openModal('postBlogModal')"><i class="fas fa-pen"></i> Write a Post</button>
+    </div>
+  </section>
+
+  <!-- ===== CONTENT ===== -->
+  <section class="blog-page-content">
+    <div class="container">
+      <div class="blog-grid fade-up" id="blogPageGrid">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="logo"><div class="logo-icon"><i class="fas fa-compass"></i></div>ProFindr</div>
+          <p>Connecting homeowners with local service providers across the Cayman Islands since 2025.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Platform</h4>
+            <ul><li><a href="index.html#categories">Browse Providers</a></li><li><a href="post-job.html">Post a Job</a></li><li><a href="index.html#listYourself">List Your Business</a></li><li><a href="leftovers.html">Leftovers</a></li></ul>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul><li><a href="#">About</a></li><li><a href="blog.html">Blog</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms</a></li></ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-disclaimer">
+        <strong>DISCLAIMER:</strong> All opinions expressed in blog posts are those of the authors and do not necessarily reflect the views of ProFindr.
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 ProFindr. All rights reserved. Cayman Islands.</span>
+        <div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Terms</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== POST BLOG MODAL ===== -->
+  <div class="modal-overlay" id="postBlogModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('postBlogModal')"><i class="fas fa-times"></i></button>
+      <h2>Write a Post</h2>
+      <p class="modal-sub">Share your insights with the ProFindr community.</p>
+      <form onsubmit="handlePostBlog(event)">
+        <div class="form-field"><label>Post Title</label><input type="text" id="blogTitle" placeholder="e.g. 5 Tips for Kitchen Remodels" required></div>
+        <div class="form-field">
+          <label>Category</label>
+          <select id="blogCategory" required>
+            <option value="Home Improvement">Home Improvement</option>
+            <option value="Landscaping">Landscaping</option>
+            <option value="Construction">Construction</option>
+            <option value="Real Estate">Real Estate</option>
+            <option value="Plumbing">Plumbing</option>
+            <option value="Electrical">Electrical</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-field"><label>Cover Image</label><input type="file" id="blogImgFile" accept="image/*" style="font-size:14px; padding: 4px;"></div>
+        <div class="form-field"><label>Video Attachment (optional)</label><input type="file" id="blogVideoFile" accept="video/*" style="font-size:14px; padding: 4px;"></div>
+        <div class="form-field"><label>Short Excerpt</label><textarea rows="2" id="blogExcerpt" placeholder="A brief summary of your post..." required></textarea></div>
+        <div class="form-field"><label>Full Content</label><textarea rows="5" id="blogContent" placeholder="Write your full article here..." required></textarea></div>
+        <button type="submit" class="btn btn-primary">Publish Post</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="signupModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('signupModal')"><i class="fas fa-times"></i></button>
+      <h2>Create Account</h2>
+      <p class="modal-sub">Sign up to post jobs, submit bids, and write blogs.</p>
+      <form onsubmit="handleSignup(event)">
+        <div class="form-field"><label>Full Name</label><input type="text" id="signupName" placeholder="John Doe" required></div>
+        <div class="form-field"><label>Email</label><input type="email" id="signupEmail" placeholder="you@email.com" required></div>
+        <div class="form-field"><label>Password</label><input type="password" id="signupPassword" placeholder="Min 6 characters" minlength="6" required></div>
+        <div class="form-error" id="signupError"></div>
+        <button type="submit" class="btn btn-primary">Create Account</button>
+      </form>
+      <p style="text-align:center;margin-top:14px;font-size:13px;color:var(--text-muted);">
+        Already have an account? <a href="#" style="color:var(--primary);font-weight:600" onclick="closeModal('signupModal');openModal('loginModal')">Log In</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('loginModal')"><i class="fas fa-times"></i></button>
+      <h2>Welcome Back</h2>
+      <p class="modal-sub">Log in to access all features.</p>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-field"><label>Email</label><input type="email" id="loginEmail" placeholder="you@email.com" required></div>
+        <div class="form-field"><label>Password</label><input type="password" id="loginPassword" placeholder="••••••••" required></div>
+        <div class="form-error" id="loginError"></div>
+        <button type="submit" class="btn btn-primary">Log In</button>
+      </form>
+      <p style="text-align:center;margin-top:14px;font-size:13px;color:var(--text-muted);">
+        New here? <a href="#" style="color:var(--primary);font-weight:600" onclick="closeModal('loginModal');openModal('signupModal')">Sign Up</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+  <script>
+    // Theme init for subpages
+    (function(){
+      const saved = localStorage.getItem('pf_theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+      else if (window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+      }
+    })();
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('pf_theme', next);
+      const btn = document.getElementById('themeToggle');
+      if (btn) btn.innerHTML = next === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    }
+
+    // Fade in
+    document.body.style.opacity = '0';
+    requestAnimationFrame(() => {
+      document.body.style.transition = 'opacity 0.4s ease';
+      document.body.style.opacity = '1';
+    });
+  </script>
+</body>
+</html>

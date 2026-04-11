@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>ProFindr — Find Trusted Professionals in the Cayman Islands</title>
-  <meta name="description" content="Find 800+ trusted local professionals across the Cayman Islands. Search, connect, and hire plumbers, electricians, contractors, realtors and more in George Town, West Bay, Seven Mile Beach and beyond.">
+  <title>ProFindr — Find Local Service Providers in the Cayman Islands</title>
+  <meta name="description" content="Find 800+ local service providers across the Cayman Islands. Search, connect, and hire plumbers, electricians, contractors, realtors and more in George Town, West Bay, Seven Mile Beach and beyond.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -22,8 +22,10 @@
       </a>
       <nav class="nav-links">
         <a href="#categories">Browse</a>
-        <a href="#listings">Professionals</a>
         <a href="#jobs">Jobs</a>
+        <a href="blog.html">Blog</a>
+        <a href="leftovers.html">Leftovers</a>
+        <a href="post-job.html">Post a Job</a>
       </nav>
       <div class="header-actions">
         <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle dark mode">
@@ -54,8 +56,10 @@
     <div class="mobile-nav-inner">
       <button class="mobile-nav-close" onclick="toggleMobileMenu()"><i class="fas fa-times"></i></button>
       <a href="#categories" class="mobile-nav-link" onclick="toggleMobileMenu()">Browse</a>
-      <a href="#listings" class="mobile-nav-link" onclick="toggleMobileMenu()">Professionals</a>
       <a href="#jobs" class="mobile-nav-link" onclick="toggleMobileMenu()">Jobs</a>
+      <a href="blog.html" class="mobile-nav-link" onclick="toggleMobileMenu()">Blog</a>
+      <a href="leftovers.html" class="mobile-nav-link" onclick="toggleMobileMenu()">Leftovers</a>
+      <a href="post-job.html" class="mobile-nav-link" onclick="toggleMobileMenu()">Post a Job</a>
       <div style="margin-top:24px;display:flex;flex-direction:column;gap:10px;">
         <div class="auth-guest">
           <button class="btn btn-outline" style="width:100%" onclick="openModal('loginModal');toggleMobileMenu();">Log In</button>
@@ -74,10 +78,10 @@
     <div class="container">
       <div class="fade-up">
         <h1 class="hero-title">
-          Find the Right <span class="highlight">Professional</span><br>in the Cayman Islands
+          Looking for a Plumber, Electrician, Carpenter, Architect, Engineer, Landscaper, Solar installer, AC technician, Banker, Realtor, and More?
         </h1>
         <p class="hero-subtitle">
-          Search 800+ trusted local pros across Grand Cayman — or post a job and let them come to you.
+          Are you a tradesperson, banker, realtor, or financial expert? You can list your company in our directory.
         </p>
       </div>
 
@@ -101,25 +105,29 @@
 
       <!-- Location detect -->
       <div class="location-bar fade-up">
-        <span id="locationDisplay">📍 Cayman Islands</span>
+        <span id="locationDisplay"><i class="fa-solid fa-location-dot"></i> Cayman Islands</span>
         <button onclick="detectLocation()"><i class="fas fa-crosshairs"></i> Detect my location</button>
       </div>
 
       <!-- Search Results -->
       <div class="search-results" id="searchResults"></div>
 
-      <div class="hero-stats fade-up">
-        <div class="hero-stat">
-          <div class="number" id="statTotalPros">800<span>+</span></div>
-          <div class="label">Professionals</div>
-        </div>
-        <div class="hero-stat">
-          <div class="number" id="statTotalCats">8</div>
-          <div class="label">Categories</div>
-        </div>
-        <div class="hero-stat">
-          <div class="number" id="statTotalLocs">20</div>
-          <div class="label">Locations</div>
+      <div class="hero-actions-text fade-up">
+        <a href="post-job.html" class="hero-action-link">Post your job</a>
+        <span class="hero-action-divider">•</span>
+        <a href="#" onclick="openModal('listBusinessModal')" class="hero-action-link">List your company</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DISCLAIMER BANNER ===== -->
+  <section class="disclaimer-banner" id="disclaimer">
+    <div class="container">
+      <div class="disclaimer-banner-inner fade-up">
+        <div class="disclaimer-icon"><i class="fas fa-triangle-exclamation"></i></div>
+        <div class="disclaimer-content">
+          <h3>Disclaimer</h3>
+          <p>Disclaimer: This is a directory only. None of the listed companies or tradespeople have been vetted. It is your responsibility to conduct your own due diligence before engaging with any service provider.</p>
         </div>
       </div>
     </div>
@@ -130,139 +138,43 @@
     <div class="container">
       <div class="categories-grid fade-up">
         <div class="category-card" onclick="searchCategory('Plumber')">
-          <div class="category-icon">🔧</div><h3>Plumbers</h3><span>100 Pros</span>
+          <div class="category-icon"><i class="fa-solid fa-wrench"></i></div><h3>Plumbers</h3><span>100 Providers</span>
         </div>
         <div class="category-card" onclick="searchCategory('Electrician')">
-          <div class="category-icon">⚡</div><h3>Electricians</h3><span>100 Pros</span>
+          <div class="category-icon"><i class="fa-solid fa-bolt"></i></div><h3>Electricians</h3><span>100 Providers</span>
         </div>
         <div class="category-card" onclick="searchCategory('General Contractor')">
-          <div class="category-icon">🏗️</div><h3>Contractors</h3><span>100 Pros</span>
+          <div class="category-icon"><i class="fa-solid fa-helmet-safety"></i></div><h3>Contractors</h3><span>100 Providers</span>
         </div>
         <div class="category-card" onclick="searchCategory('Realtor')">
-          <div class="category-icon">🏡</div><h3>Realtors</h3><span>100 Pros</span>
+          <div class="category-icon"><i class="fa-solid fa-house"></i></div><h3>Realtors</h3><span>100 Providers</span>
         </div>
         <div class="category-card" onclick="searchCategory('Roofer')">
-          <div class="category-icon">🏠</div><h3>Roofers</h3><span>100 Pros</span>
+          <div class="category-icon"><i class="fa-solid fa-house-chimney"></i></div><h3>Roofers</h3><span>100 Providers</span>
         </div>
         <div class="category-card" onclick="searchCategory('Painter')">
-          <div class="category-icon">🎨</div><h3>Painters</h3><span>100 Pros</span>
+          <div class="category-icon"><i class="fa-solid fa-paint-roller"></i></div><h3>Painters</h3><span>100 Providers</span>
         </div>
         <div class="category-card" onclick="searchCategory('HVAC')">
-          <div class="category-icon">❄️</div><h3>HVAC</h3><span>100 Pros</span>
+          <div class="category-icon"><i class="fa-solid fa-snowflake"></i></div><h3>HVAC</h3><span>100 Providers</span>
         </div>
         <div class="category-card" onclick="searchCategory('Landscaper')">
-          <div class="category-icon">🌿</div><h3>Landscaping</h3><span>100 Pros</span>
+          <div class="category-icon"><i class="fa-solid fa-leaf"></i></div><h3>Landscaping</h3><span>100 Providers</span>
         </div>
+      </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== LISTINGS ===== -->
-  <section class="listings-section" id="listings">
+  <!-- ===== FEATURED DIRECTORY ===== -->
+  <section class="listings-section" id="featured-directory" style="padding-top: 0">
     <div class="container">
       <div class="section-header fade-up">
-        <h2 class="section-title">Featured Professionals</h2>
-        <div class="filter-tabs-wrap">
-          <div class="filter-tabs">
-            <button class="filter-tab active" onclick="switchTab(this)">All</button>
-            <button class="filter-tab" onclick="switchTab(this)">Contractors</button>
-            <button class="filter-tab" onclick="switchTab(this)">Realtors</button>
-            <button class="filter-tab" onclick="switchTab(this)">Services</button>
-          </div>
-        </div>
+        <h2 class="section-title">Featured Pro Directory</h2>
+        <button class="btn btn-ghost btn-sm" onclick="document.getElementById('searchService').focus();">Search All 800+ <i class="fas fa-search"></i></button>
       </div>
-      <div class="listings-grid fade-up" id="listingsGrid">
-        <div class="listing-card">
-          <div class="listing-card-img">
-            <img src="images/contractor-1.png" alt="Caribbean Builders Group">
-            <span class="listing-badge verified"><i class="fas fa-check-circle"></i> Verified</span>
-          </div>
-          <div class="listing-card-body">
-            <div class="listing-card-category">General Contractor</div>
-            <div class="listing-card-name">Caribbean Builders Group</div>
-            <div class="listing-card-location"><i class="fas fa-location-dot"></i> George Town, Grand Cayman</div>
-            <div class="listing-card-footer">
-              <span class="listing-stat"><strong>234</strong> Jobs</span>
-              <span class="listing-stat"><strong>15</strong> Years</span>
-            </div>
-          </div>
-        </div>
-        <div class="listing-card">
-          <div class="listing-card-img">
-            <img src="images/realtor-1.png" alt="Cayman Luxury Realty">
-            <span class="listing-badge"><i class="fas fa-gem"></i> Featured</span>
-          </div>
-          <div class="listing-card-body">
-            <div class="listing-card-category">Realtor</div>
-            <div class="listing-card-name">Cayman Luxury Realty</div>
-            <div class="listing-card-location"><i class="fas fa-location-dot"></i> George Town, Grand Cayman</div>
-            <div class="listing-card-footer">
-              <span class="listing-stat"><strong>456</strong> Sales</span>
-              <span class="listing-stat"><strong>20</strong> Years</span>
-            </div>
-          </div>
-        </div>
-        <div class="listing-card">
-          <div class="listing-card-img">
-            <img src="images/electrician-1.png" alt="CaymanVolt Electric">
-            <span class="listing-badge verified"><i class="fas fa-check-circle"></i> Verified</span>
-          </div>
-          <div class="listing-card-body">
-            <div class="listing-card-category">Electrician</div>
-            <div class="listing-card-name">CaymanVolt Electric</div>
-            <div class="listing-card-location"><i class="fas fa-location-dot"></i> George Town, Grand Cayman</div>
-            <div class="listing-card-footer">
-              <span class="listing-stat"><strong>203</strong> Jobs</span>
-              <span class="listing-stat"><strong>11</strong> Years</span>
-            </div>
-          </div>
-        </div>
-        <div class="listing-card">
-          <div class="listing-card-img">
-            <img src="images/plumber-1.png" alt="AquaCare Plumbing">
-          </div>
-          <div class="listing-card-body">
-            <div class="listing-card-category">Plumber</div>
-            <div class="listing-card-name">AquaCare Plumbing Services</div>
-            <div class="listing-card-location"><i class="fas fa-location-dot"></i> Savannah, Grand Cayman</div>
-            <div class="listing-card-footer">
-              <span class="listing-stat"><strong>210</strong> Jobs</span>
-              <span class="listing-stat"><strong>12</strong> Years</span>
-            </div>
-          </div>
-        </div>
-        <div class="listing-card">
-          <div class="listing-card-img">
-            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=300&fit=crop" alt="Hurricane Shield Roofing">
-            <span class="listing-badge verified"><i class="fas fa-check-circle"></i> Verified</span>
-          </div>
-          <div class="listing-card-body">
-            <div class="listing-card-category">Roofer</div>
-            <div class="listing-card-name">Hurricane Shield Roofing</div>
-            <div class="listing-card-location"><i class="fas fa-location-dot"></i> West Bay, Grand Cayman</div>
-            <div class="listing-card-footer">
-              <span class="listing-stat"><strong>198</strong> Jobs</span>
-              <span class="listing-stat"><strong>12</strong> Years</span>
-            </div>
-          </div>
-        </div>
-        <div class="listing-card">
-          <div class="listing-card-img">
-            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop" alt="Cayman Green Landscaping">
-          </div>
-          <div class="listing-card-body">
-            <div class="listing-card-category">Landscaping</div>
-            <div class="listing-card-name">Cayman Green Landscaping</div>
-            <div class="listing-card-location"><i class="fas fa-location-dot"></i> George Town, Grand Cayman</div>
-            <div class="listing-card-footer">
-              <span class="listing-stat"><strong>189</strong> Jobs</span>
-              <span class="listing-stat"><strong>10</strong> Years</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div style="text-align:center;margin-top:28px;" class="fade-up">
-        <button class="btn btn-outline">View All Professionals <i class="fas fa-arrow-right"></i></button>
+      <div class="listings-grid fade-up" id="featuredProviders">
+        <!-- JS populated -->
       </div>
     </div>
   </section>
@@ -271,7 +183,7 @@
   <section class="jobs-section" id="jobs">
     <div class="container">
       <div class="section-header fade-up">
-        <h2 class="section-title">Recent Jobs</h2>
+        <h2 class="section-title">Jobs People Need A Bid On</h2>
         <button class="btn btn-ghost btn-sm">View All <i class="fas fa-arrow-right"></i></button>
       </div>
       <div class="fade-up">
@@ -309,13 +221,102 @@
     </div>
   </section>
 
-  <!-- ===== CTA ===== -->
-  <section class="cta-section">
+  <!-- ===== MARKETPLACE / COMPANY ADS ===== -->
+  <section class="marketplace-section" id="marketplace">
+    <div class="container">
+      <div class="section-header fade-up">
+        <h2 class="section-title">Building Supplies & Services</h2>
+        <a href="#" class="btn btn-ghost btn-sm">Advertise Here <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="marketplace-grid fade-up">
+        <!-- Company Ad Cards -->
+        <div class="marketplace-card company-ad">
+          <div class="marketplace-card-img">
+            <img src="images/supplies.png" alt="Cayman Construction Supplies">
+            <span class="marketplace-badge"><i class="fas fa-building"></i> Company</span>
+          </div>
+          <div class="marketplace-card-body">
+            <div class="marketplace-card-category">Construction Supplier</div>
+            <div class="marketplace-card-name">Cayman Construction Supplies Ltd.</div>
+            <p class="marketplace-card-desc">Premium building materials, tools, and equipment. Serving Grand Cayman contractors and homeowners since 2008.</p>
+            <div class="marketplace-card-footer">
+              <a href="#" class="btn btn-outline btn-sm"><i class="fas fa-globe"></i> Visit Website</a>
+            </div>
+          </div>
+        </div>
+        <div class="marketplace-card company-ad">
+          <div class="marketplace-card-img">
+            <img src="images/hardware.png" alt="Island Hardware">
+            <span class="marketplace-badge"><i class="fas fa-building"></i> Company</span>
+          </div>
+          <div class="marketplace-card-body">
+            <div class="marketplace-card-category">Hardware Store</div>
+            <div class="marketplace-card-name">Island Hardware & Home Centre</div>
+            <p class="marketplace-card-desc">Your one-stop shop for hardware, paint, plumbing, electrical supplies, and power tools across the Cayman Islands.</p>
+            <div class="marketplace-card-footer">
+              <a href="#" class="btn btn-outline btn-sm"><i class="fas fa-globe"></i> Visit Website</a>
+            </div>
+          </div>
+        </div>
+        <div class="marketplace-card affiliate-card">
+          <div class="marketplace-card-img">
+            <img src="images/drill.png" alt="Cordless Drill Kit">
+            <span class="marketplace-badge sponsored"><i class="fas fa-tag"></i> Sponsored</span>
+          </div>
+          <div class="marketplace-card-body">
+            <div class="marketplace-card-category">Affiliate Product</div>
+            <div class="marketplace-card-name">DeWalt 20V MAX Cordless Drill Kit</div>
+            <p class="marketplace-card-desc">Commercial-grade cordless drill with 2 batteries, charger, and carrying case. Perfect for contractors.</p>
+            <div class="marketplace-card-price">$149.99 <span class="old-price">$199.99</span></div>
+            <div class="marketplace-card-footer">
+              <a href="#" class="btn btn-primary btn-sm"><i class="fas fa-external-link-alt"></i> Shop Now</a>
+              <span class="affiliate-disclosure">Affiliate Link</span>
+            </div>
+          </div>
+        </div>
+        <div class="marketplace-card affiliate-card">
+          <div class="marketplace-card-img">
+            <img src="images/laser.png" alt="Laser Level">
+            <span class="marketplace-badge sponsored"><i class="fas fa-tag"></i> Sponsored</span>
+          </div>
+          <div class="marketplace-card-body">
+            <div class="marketplace-card-category">Affiliate Product</div>
+            <div class="marketplace-card-name">Bosch Self-Leveling Cross-Line Laser</div>
+            <p class="marketplace-card-desc">Commercial laser level for accurate layout with smart pendulum system and 50ft range.</p>
+            <div class="marketplace-card-price">$89.97 <span class="old-price">$119.99</span></div>
+            <div class="marketplace-card-footer">
+              <a href="#" class="btn btn-primary btn-sm"><i class="fas fa-external-link-alt"></i> Shop Now</a>
+              <span class="affiliate-disclosure">Affiliate Link</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BLOG ===== -->
+  <section class="blog-section" id="blog">
+    <div class="container">
+      <div class="section-header fade-up">
+        <h2 class="section-title">From the Blog</h2>
+        <a href="blog.html" class="btn btn-ghost btn-sm">View All Posts <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="blog-grid fade-up" id="blogGridContainer">
+        <!-- Handled by main.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LIST YOURSELF / CTA ===== -->
+  <section class="cta-section" id="listYourself">
     <div class="container">
       <div class="cta-banner fade-up">
-        <h2>Ready to Get Started?</h2>
-        <p>List your business for free and reach customers across the Cayman Islands.</p>
-        <button class="btn btn-lg" onclick="if(requireAuth('list your business')) openModal('postJobModal')">List Your Business <i class="fas fa-arrow-right"></i></button>
+        <h2>List Yourself or Your Company</h2>
+        <p>Join 800+ service providers on ProFindr. Get discovered by clients across the Cayman Islands — it's free.</p>
+        <div class="cta-dual-buttons">
+          <button class="btn btn-lg" onclick="openModal('listBusinessModal')"><i class="fas fa-user-plus"></i> List as Individual</button>
+          <button class="btn btn-lg btn-outline-light" onclick="openModal('listBusinessModal')"><i class="fas fa-building"></i> List as Company</button>
+        </div>
       </div>
     </div>
   </section>
@@ -326,21 +327,21 @@
       <div class="footer-inner">
         <div class="footer-brand">
           <div class="logo"><div class="logo-icon"><i class="fas fa-compass"></i></div>ProFindr</div>
-          <p>Connecting homeowners with trusted local professionals across the Cayman Islands since 2025.</p>
+          <p>Connecting homeowners with local service providers across the Cayman Islands since 2025.</p>
         </div>
         <div class="footer-links">
           <div class="footer-col">
             <h4>Platform</h4>
-            <ul><li><a href="#">Browse Pros</a></li><li><a href="#">Post a Job</a></li><li><a href="#">List Your Business</a></li></ul>
+            <ul><li><a href="#categories">Browse Providers</a></li><li><a href="post-job.html">Post a Job</a></li><li><a href="#listYourself">List Your Business</a></li><li><a href="leftovers.html">Leftovers</a></li></ul>
           </div>
           <div class="footer-col">
             <h4>Company</h4>
-            <ul><li><a href="#">About</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms</a></li><li><a href="#">Contact</a></li></ul>
+            <ul><li><a href="#">About</a></li><li><a href="blog.html">Blog</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms</a></li><li><a href="#">Contact</a></li></ul>
           </div>
         </div>
       </div>
       <div class="footer-disclaimer">
-        <strong>DISCLAIMER:</strong> All service providers listed on this platform are independent advertisers and have not been vetted or verified by ProFindr. Users are responsible for conducting their own due diligence. ProFindr operates in the Cayman Islands.
+        Disclaimer: This is a directory only. None of the listed companies or tradespeople have been vetted. It is your responsibility to conduct your own due diligence before engaging with any service provider.
       </div>
       <div class="footer-bottom">
         <span>&copy; 2026 ProFindr. All rights reserved. Cayman Islands.</span>
@@ -376,9 +377,9 @@
         <div class="ai-msg bot">
           👋 Hi! I'm your ProFindr AI assistant. Tell me what you need — like <strong>"I need a plumber"</strong> — and I'll ask for your location to find the best professionals near you with their contact info.
           <br><br>
-          <span class="suggestion" onclick="aiSuggestion('I need a plumber')">🔧 Plumber</span>
-          <span class="suggestion" onclick="aiSuggestion('I need an electrician')">⚡ Electrician</span>
-          <span class="suggestion" onclick="aiSuggestion('I need a contractor')">🏗️ Contractor</span>
+          <span class="suggestion" onclick="aiSuggestion('I need a plumber')"><i class="fa-solid fa-wrench"></i> Plumber</span>
+          <span class="suggestion" onclick="aiSuggestion('I need an electrician')"><i class="fa-solid fa-bolt"></i> Electrician</span>
+          <span class="suggestion" onclick="aiSuggestion('I need a contractor')"><i class="fa-solid fa-helmet-safety"></i> Contractor</span>
         </div>
       </div>
       <div class="ai-chat-input">
@@ -428,7 +429,7 @@
     <div class="modal">
       <button class="modal-close" onclick="closeModal('postJobModal')"><i class="fas fa-times"></i></button>
       <h2>Post a Job</h2>
-      <p class="modal-sub">Describe your project and get bids from local Cayman Islands pros.</p>
+      <p class="modal-sub">Describe your project and get bids from local Cayman Islands service providers.</p>
       <form onsubmit="handlePostJob(event)">
         <div class="form-field"><label>Job Title</label><input type="text" placeholder="e.g. Villa Renovation" required></div>
         <div class="form-field"><label>Category</label><select><option>General Contractor</option><option>Plumber</option><option>Electrician</option><option>Roofer</option><option>HVAC</option><option>Painter</option><option>Landscaping</option><option>Realtor</option><option>Other</option></select></div>
@@ -451,6 +452,42 @@
         <div class="form-field"><label>Message</label><textarea rows="3" placeholder="Why should they choose you?"></textarea></div>
         <button type="submit" class="btn btn-primary">Submit Bid</button>
       </form>
+    </div>
+  </div>
+
+  <!-- ===== LIST BUSINESS MODAL ===== -->
+  <div class="modal-overlay" id="listBusinessModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('listBusinessModal')"><i class="fas fa-times"></i></button>
+      <h2>List Your Business</h2>
+      <p class="modal-sub">Add your profile to the ProFindr directory. It's free!</p>
+      <form onsubmit="handleListBusiness(event)">
+        <div class="form-field"><label>Business / Full Name</label><input type="text" id="listBizName" placeholder="e.g. Caribbean Builders Group" required></div>
+        <div class="form-field">
+          <label>Type</label>
+          <select id="listBizType">
+            <option value="individual">Individual Professional</option>
+            <option value="company">Company / Business</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Trade / Category</label>
+          <select id="listBizTrade">
+            <option>General Contractor</option><option>Plumber</option><option>Electrician</option><option>Roofer</option><option>HVAC Technician</option><option>Painter</option><option>Landscaper</option><option>Realtor</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Location</label>
+          <select id="listBizLocation">
+            <option>George Town</option><option>West Bay</option><option>Seven Mile Beach</option><option>Bodden Town</option><option>East End</option><option>North Side</option><option>Savannah</option><option>Prospect</option><option>Camana Bay</option><option>Red Bay</option><option>South Sound</option><option>Newlands</option><option>Cayman Brac</option><option>Little Cayman</option>
+          </select>
+        </div>
+        <div class="form-field"><label>Phone</label><input type="tel" id="listBizPhone" placeholder="+1 (345) 949-0000" required></div>
+        <div class="form-field"><label>Email</label><input type="email" id="listBizEmail" placeholder="you@business.ky" required></div>
+        <div class="form-field"><label>Description</label><textarea rows="3" id="listBizDesc" placeholder="Tell clients about your services, experience, and specialties..."></textarea></div>
+        <button type="submit" class="btn btn-primary">Submit Listing</button>
+      </form>
+      <p style="text-align:center;margin-top:12px;font-size:11px;color:var(--text-muted);">By submitting, you confirm the information is accurate. Listings are not verified by ProFindr.</p>
     </div>
   </div>
 

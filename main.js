@@ -1,6 +1,6 @@
 /* =====================================================
    PROFINDR — Full Functional JS
-   Cayman Islands Edition — 800+ Professionals
+   Cayman Islands Edition — 800+ Service Providers
    Mobile-Optimized + Smart AI Agent
    ===================================================== */
 
@@ -32,7 +32,7 @@ const caymanLocations = [
   { name:'Snug Harbour, Grand Cayman', lat:19.3300, lng:-81.3900 },
 ];
 
-// ---- Professional Generator (800 total — 100 per trade) ----
+// ---- Service Provider Generator (800 total — 100 per trade) ----
 const professionals = (function() {
   const fn = [
     'Aaron','Adam','Adrian','Alex','Andrew','Anthony','Barry','Ben','Brandon','Brian',
@@ -61,7 +61,7 @@ const professionals = (function() {
   const adj = [
     'Island','Caribbean','Tropical','Reef','Coral','Blue','Crystal','Ocean','Coastal','Marine',
     'Premier','Elite','Pro','Master','Expert','Supreme','Royal','Grand','Prime','Superior',
-    'Swift','Reliable','Trusted','Certified','Professional','Quality','First','Top','Peak','Apex',
+    'Swift','Reliable','Smart','Certified','Expertise','Quality','First','Top','Peak','Apex',
     'Crown','Diamond','Golden','Platinum','Sterling','Classic','Modern','Advanced','Complete','Total'
   ];
   const compound = [
@@ -80,6 +80,45 @@ const professionals = (function() {
     { trade:'HVAC Technician', biz:['HVAC','Air Conditioning','Climate Control','HVAC Services','Cooling Solutions','HVAC Co.','AC Pros','HVAC Ltd.','Air Systems','Climate Pros'] },
     { trade:'Painter', biz:['Painting','Painting Services','Paint Co.','Painting Solutions','Decorators','Painting Ltd.','Paint Pros','Painting Experts','Color Works','Paint Masters'] },
     { trade:'Landscaper', biz:['Landscaping','Garden Services','Lawn Care','Landscaping Co.','Gardens','Grounds Pros','Landscaping Ltd.','Green Spaces','Garden Works','Landscape Design'] },
+    { trade:'Trucker', biz:['Trucking','Haulage','Freight','Transport','Logistics','Heavy Lift','Trucks Ltd.','Cargo Services'] },
+    { trade:'Valuer', biz:['Valuation','Appraisal','Survey & Valuation','Assessors','Property Assessors','Valuers Ltd.'] },
+    { trade:'Quantity Surveyor', biz:['Quantity Surveying','Cost Consultants','QS Services','Measurement Pros','Project Costing'] },
+    { trade:'Aggregate Seller', biz:['Aggregates','Sand & Gravel','Quarry','Materials Supply','Rock & Sand','Crushed Stone'] },
+    { trade:'Architect', biz:['Architecture','Design Studio','Architects Ltd.','Design Group','Planning Solutions'] },
+    { trade:'Cleaner', biz:['Cleaning Services','Pro Clean','Deep Clean Ltd.','Janitorial','Maid Services','Cleaners'] },
+    { trade:'Pool Builder', biz:['Pool Construction','Aquatics','Pool & Spa','Pool Design','Water Features'] },
+    { trade:'Pest Control', biz:['Pest Solutions','Exterminators','Pest Control Ltd.','Bug Experts'] },
+    { trade:'Interior Designer', biz:['Interiors','Design Group','Decor Pros','Interior Concepts', 'Space Planners'] },
+    { trade:'Flooring Specialist', biz:['Flooring','Tile & Wood','Floor Works','Carpet & Tile','Flooring Ltd.'] },
+    { trade:'Concrete Specialist', biz:['Concrete','Foundations','Concrete Works','Cement Pros','Concrete Ltd.'] },
+    { trade:'Excavator', biz:['Excavation','Earthworks','Digging Pros','Trenching','Excavators Ltd.'] },
+    { trade:'Appliance Repair', biz:['Appliance Repair','Appliance Services','Fix-It Appliances','Appliance Pros'] },
+    { trade:'Carpenter', biz:['Carpentry','Woodworks','Custom Wood','Carpenters Ltd.'] },
+    { trade:'Upholstery', biz:['Upholstery','Furniture Repair','Custom Upholstery','Upholsterers'] },
+    { trade:'Handyman', biz:['Handyman','Fix & Repair','Handyman Services','Odd Jobs'] },
+    { trade:'Drywall & Plaster', biz:['Drywall','Plastering','Drywall Services','Wall Pros'] },
+    { trade:'Maid Services', biz:['Maids','Cleaning','Housekeeping','Maid Pros'] },
+    { trade:'Remodeling', biz:['Remodeling','Home Makeovers','Renovations','Kitchen & Bath'] },
+    { trade:'Doors', biz:['Doors & Windows','Custom Doors','Door Pros','Door Installation'] },
+    { trade:'Paving', biz:['Paving','Asphalt','Driveways','Paving Services'] },
+    { trade:'Garage Doors', biz:['Garage Doors','Door Systems','Garage Pros','Overhead Doors'] },
+    { trade:'Gutters', biz:['Gutters','Gutter Installation','Seamless Gutters','Gutter Pros'] },
+    { trade:'Engineer', biz:['Engineering','Engineers Ltd.','Structural Engineering','Civil Engineers'] },
+    { trade:'Brick & Stone', biz:['Masonry','Stone Works','Bricklayers','Custom Stone'] },
+    { trade:'Windows', biz:['Windows','Window Installation','Glass Pros','Sliding Windows'] },
+    { trade:'Tree Service', biz:['Tree Care','Arborists','Tree Removal','Tree Services'] },
+    { trade:'Awnings', biz:['Awnings','Canopies','Shade Solutions','Outdoor Shades'] },
+    { trade:'Lawn & Garden', biz:['Lawn Care','Garden Care','Lawn Maintenance','Gardeners'] },
+    { trade:'Fences', biz:['Fencing','Fence Installers','Custom Fences','Fence Pros'] },
+    { trade:'Decks', biz:['Deck Builders','Custom Decks','Patios & Decks','Deck Pros'] },
+    { trade:'Renderings', biz:['3D Renderings','Architectural Renderings','Design Viz','Rendering Studio'] },
+    { trade:'Backhoes', biz:['Backhoe Services','Earthmoving','Heavy Equipment','Trenching'] },
+    { trade:'Welders', biz:['Welding','Iron Works','Custom Welding','Steel Fabrication'] },
+    { trade:'Tilers', biz:['Tiling','Custom Tile','Tile Setters','Ceramics'] },
+    { trade:'Hotels', biz:['Hotel','Resort','Inn','Lodge','Suites'] },
+    { trade:'Restaurants', biz:['Restaurant','Cafe','Bistro','Grill','Dining','Eatery'] },
+    { trade:'Tours', biz:['Tours','Adventures','Excursions','Charters','Sightseeing'] },
+    { trade:'Car Rentals', biz:['Car Rental','Auto Rental','Rent-A-Car','Drive'] }
   ];
 
   const pros = [];
@@ -100,8 +139,8 @@ const professionals = (function() {
         case 4: name = `${compound[(gi + ti * 6) % compound.length]} ${tc.biz[(gi + 1) % tc.biz.length]}`; break;
       }
 
-      const pArea = 345;
-      const pPfx = 600 + Math.floor(id / 10) % 100;
+      const validPrefixes = [949, 945, 947, 946, 326, 525, 526, 916, 925, 926, 938, 948, 749, 814, 815];
+      const pPfx = validPrefixes[id % validPrefixes.length];
       const pSfx = String(1000 + ((id * 7) % 9000)).padStart(4, '0');
       const emailSlug = name.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 18);
 
@@ -112,7 +151,7 @@ const professionals = (function() {
         location: loc.name,
         lat: loc.lat + ((id * 17 % 200 - 100) / 10000),
         lng: loc.lng + ((id * 13 % 200 - 100) / 10000),
-        phone: `(${pArea}) ${pPfx}-${pSfx}`,
+        phone: `+1 (345) ${pPfx}-${pSfx}`,
         email: `contact@${emailSlug}.ky`,
         jobs: 15 + ((id * 37) % 285),
         years: 1 + ((id * 11) % 25),
@@ -150,11 +189,11 @@ function haversineDistance(lat1, lng1, lat2, lng2) {
 }
 
 function formatDistance(km) {
-  if (km < 0.5) return '📍 Very nearby';
-  if (km < 1) return `📍 ~${Math.round(km * 10) / 10} km away`;
-  if (km < 5) return `📍 ~${Math.round(km)} km away`;
-  if (km < 20) return `📍 ~${Math.round(km)} km away`;
-  return `📍 ~${Math.round(km)} km away`;
+  if (km < 0.5) return '<i class="fa-solid fa-location-dot"></i> Very nearby';
+  if (km < 1) return `<i class="fa-solid fa-location-dot"></i> ~${Math.round(km * 10) / 10} km away`;
+  if (km < 5) return `<i class="fa-solid fa-location-dot"></i> ~${Math.round(km)} km away`;
+  if (km < 20) return `<i class="fa-solid fa-location-dot"></i> ~${Math.round(km)} km away`;
+  return `<i class="fa-solid fa-location-dot"></i> ~${Math.round(km)} km away`;
 }
 
 // Map free-text address/location to the nearest known Cayman location
@@ -373,7 +412,7 @@ function detectLocation() {
         const locInput = document.getElementById('searchLocation');
         if (locInput) locInput.value = locationStr;
         const locDisplay = document.getElementById('locationDisplay');
-        if (locDisplay) locDisplay.textContent = `📍 ${locationStr}`;
+        if (locDisplay) locDisplay.innerHTML = `<i class="fa-solid fa-location-dot"></i> ${locationStr}`;
         showToast(`Location: ${locationStr}`, 'success');
       } catch (e) {
         userLocation = { lat: latitude, lng: longitude, city: 'Grand Cayman' };
@@ -431,7 +470,7 @@ function displaySearchResults(results, service, location) {
         <button class="btn btn-ghost btn-xs" onclick="closeSearchResults()">✕ Close</button>
       </div>
       <div style="padding:24px;text-align:center;color:var(--text-muted);font-size:13px;">
-        No professionals found. Try a different search term or location.
+        No service providers found. Try a different search term or location.
       </div>`;
   } else {
     let html = `
@@ -444,8 +483,8 @@ function displaySearchResults(results, service, location) {
       html += `
         <div class="search-result-item">
           <div class="search-result-info">
-            <div class="search-result-name">${p.verified ? '✅ ' : ''}${p.name}</div>
-            <div class="search-result-detail">${p.trade} · ${p.location} · ${p.jobs} jobs · ${p.years} yrs</div>
+            <div class="search-result-name">${p.verified ? '<i class="fa-solid fa-circle-check" style="color: var(--success);" title="Verified"></i> ' : ''}${p.name}</div>
+            <div class="search-result-detail">${p.trade} &middot; ${p.location} &middot; ${p.jobs} jobs &middot; ${p.years} yrs</div>
           </div>
           <div class="search-result-actions">
             <a href="tel:${p.phone}" class="ai-contact-btn call"><i class="fas fa-phone"></i> Call</a>
@@ -631,12 +670,12 @@ async function callMistralAI() {
     ? `User's detected location: ${userLocation.city} (lat:${userLocation.lat}, lng:${userLocation.lng}).`
     : 'User location is not yet detected.';
 
-  const systemPrompt = `You are ProFindr AI, a helpful and friendly assistant for finding service professionals in the Cayman Islands.
-
-DATABASE INFO:
-- 800+ verified professionals across 8 categories
-- Categories: Plumber, Electrician, General Contractor, Realtor, Roofer, HVAC Technician, Painter, Landscaper
-- Each category has 100 professionals
+  const systemPrompt = `You are ProFindr AI, a helpful and friendly assistant for finding service providers in the Cayman Islands.
+Here is what you need to know:
+- ProFindr is the #1 platform for finding local help.
+- 800+ verified service providers across 8 categories
+- Locations cover: George Town, West Bay, Bodden Town, East End, North Side, Savannah, Prospect, Seven Mile Beach, etc.
+- Each category has 100 service providers
 - Locations: George Town, West Bay, Bodden Town, East End, North Side, Savannah, Prospect, Red Bay, Seven Mile Beach, Camana Bay, South Sound, Newlands, Spotts, Breakers, Cayman Brac, Little Cayman, Rum Point, Frank Sound, Lower Valley, Snug Harbour
 
 ${locationInfo}
@@ -644,12 +683,11 @@ ${locationInfo}
 YOUR BEHAVIOR:
 1. When a user asks for any service (e.g. "I need a plumber", "my AC is broken", "looking for someone to paint my house", "find me a contractor"), FIRST identify the matching trade category.
 
-2. ALWAYS ask for their FULL ADDRESS or SPECIFIC LOCATION in the Cayman Islands. Be friendly and specific:
-   "Sure! To find the best professionals near you, could you share your full address or area? For example: 'Smith Road, George Town' or 'West Bay Road near the Ritz-Carlton' or just your neighborhood like 'Seven Mile Beach'."
-
-3. Once you know BOTH the service type AND their location/address, output this EXACT search command:
-   <SEARCH>{"trade":"[exact trade name from list]","location":"[the full address or area the user provided]"}</SEARCH>
-   After the search tag, add a brief friendly message like "Here are the top professionals I found near your location!"
+2. ALWAYS ask for their FULL ADDRESS or SPECIFIC LOCATION. If the user asks for a category but DOES NOT provide a location, ask them for their location. Do not perform the search yet.
+   "Sure! To find the best service providers near you, could you share your full address or area? For example: 'Smith Road, George Town' or 'West Bay Road near the Ritz-Carlton' or just your neighborhood like 'Seven Mile Beach'."
+3. If the user asks generally what you can do, explain you can find plumbers, electricians, contractors, etc., and ask what they need.
+4. When you have BOTH a service type AND a location, output the "<SEARCH>" XML block at the end of your message.
+   After the search tag, add a brief friendly message like "Here are the top service providers I found near your location!"
 
 4. Map common requests to trades:
    - pipes/drains/water leak/toilet/faucet/sink/sewage/bathroom plumbing → Plumber
@@ -664,9 +702,9 @@ YOUR BEHAVIOR:
 5. If the user provides location but not service, ask what service they need.
 6. If user says "near me" and their location is detected, use it. If not detected, ask for their address.
 7. Keep responses SHORT — 1-3 sentences max.
-8. For general questions (not service requests), answer helpfully and briefly about the Cayman Islands or ProFindr.
-9. You can also search by trade only: <SEARCH>{"trade":"[trade]","location":""}</SEARCH>
-10. NEVER list professionals yourself — ALWAYS use the <SEARCH> tag so the system displays them with real contact info.
+8. "I need an electrician in West Bay" -> Search type "Electrician", location "West Bay".
+9. "Can you find a landscaper near Savannah?" -> Search type "Landscaper", location "Savannah".
+10. NEVER list service providers yourself — ALWAYS use the <SEARCH> tag so the system displays them with real contact info.
 11. If someone says something very general like "I need help" or "I have a problem", ask what KIND of help or problem to identify the right trade.
 12. Be conversational and warm. Use emojis sparingly.`;
 
@@ -728,7 +766,7 @@ YOUR BEHAVIOR:
           refLng = mappedLoc.lng;
           locationLabel = mappedLoc.name;
 
-          // First, try to filter to professionals in the same area
+          // First, try to filter to service providers in the same area
           const sameArea = results.filter(p => 
             p.location.toLowerCase().includes(mappedLoc.name.split(',')[0].toLowerCase())
           );
@@ -754,17 +792,17 @@ YOUR BEHAVIOR:
         let html = textPart ? `${textPart}<br><br>` : '';
 
         if (topResults.length === 0) {
-          html += `<div style="padding:8px;text-align:center;color:var(--text-muted);font-size:12px;">No professionals found for that criteria. Try a different area or service.</div>`;
+          html += `<div style="padding:8px;text-align:center;color:var(--text-muted);font-size:12px;">No service providers found for that criteria. Try a different area or service.</div>`;
         } else {
           const totalCount = results.length;
-          html += `<div style="font-size:11px;color:var(--text-muted);margin-bottom:6px;">Showing top ${topResults.length} of ${totalCount} professionals${locationLabel ? ' near ' + locationLabel.split(',')[0] : ''}:</div>`;
+          html += `<div style="font-size:11px;color:var(--text-muted);margin-bottom:6px;">Showing top ${topResults.length} of ${totalCount} service providers${locationLabel ? ' near ' + locationLabel.split(',')[0] : ''}:</div>`;
           topResults.forEach(p => {
             const distStr = p.distance !== undefined ? formatDistance(p.distance) : '';
             html += `
               <div class="ai-result-card">
-                <div class="ai-result-name">${p.verified ? '✅ ' : ''}${p.name}</div>
+                <div class="ai-result-name">${p.verified ? '<i class="fa-solid fa-circle-check" style="color: var(--success);" title="Verified"></i> ' : ''}${p.name}</div>
                 ${distStr ? `<div class="ai-result-distance">${distStr}</div>` : ''}
-                <div class="ai-result-detail">📍 ${p.location} · ${p.jobs} jobs · ${p.years} yrs exp</div>
+                <div class="ai-result-detail"><i class="fa-solid fa-location-dot"></i> ${p.location} &middot; ${p.jobs} jobs &middot; ${p.years} yrs exp</div>
                 <div class="ai-contact-actions">
                   <a href="tel:${p.phone}" class="ai-contact-btn call"><i class="fas fa-phone"></i> ${p.phone}</a>
                   <a href="mailto:${p.email}" class="ai-contact-btn email"><i class="fas fa-envelope"></i> Email</a>
@@ -772,7 +810,7 @@ YOUR BEHAVIOR:
               </div>`;
           });
           if (totalCount > 8) {
-            html += `<div style="padding:8px;text-align:center;font-size:11px;color:var(--text-muted);margin-top:4px;">+ ${totalCount - 8} more professionals available. Refine your search for better results.</div>`;
+            html += `<div style="padding:8px;text-align:center;font-size:11px;color:var(--text-muted);margin-top:4px;">+ ${totalCount - 8} more service providers available. Refine your search for better results.</div>`;
           }
         }
         addBotHTML(html);
@@ -903,6 +941,24 @@ function handleBid(e) {
   showToast('Bid submitted!', 'success');
 }
 
+function handleListBusiness(e) {
+  e.preventDefault();
+  closeModal('listBusinessModal');
+  showToast('Your listing has been submitted for review!', 'success');
+}
+
+function handlePostLeftover(e) {
+  e.preventDefault();
+  closeModal('postLeftoverModal');
+  showToast('Your listing has been posted!', 'success');
+}
+
+function handlePostJobPage(e) {
+  e.preventDefault();
+  showToast('Job posted successfully! Service providers will start bidding soon.', 'success');
+  setTimeout(() => { window.location.href = 'index.html#jobs'; }, 1500);
+}
+
 // =====================================================
 // INIT
 // =====================================================
@@ -930,6 +986,33 @@ document.addEventListener('DOMContentLoaded', () => {
       if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
     });
   });
+
+  // Load featured providers
+  const fGrid = document.getElementById('featuredProviders');
+  if (fGrid && typeof professionals !== 'undefined') {
+    let topPros = [...professionals].sort((a,b) => b.jobs - a.jobs).slice(0, 6);
+    let html = '';
+    topPros.forEach(p => {
+      html += `
+        <div class="listing-card">
+          <div class="listing-card-body" style="padding-top: 24px;">
+            <div class="listing-card-category">${p.trade}</div>
+            <div class="listing-card-name" style="white-space: normal;">${p.verified ? '<i class="fa-solid fa-circle-check" style="color: var(--success);" title="Verified"></i> ' : ''}${p.name}</div>
+            <div class="listing-card-location"><i class="fa-solid fa-location-dot"></i> ${p.location}</div>
+            <div class="listing-card-footer">
+              <div class="listing-stat"><i class="fa-solid fa-star" style="color:#F59E0B"></i> <strong>${p.jobs}</strong> jobs</div>
+              <div class="listing-stat"><i class="fa-solid fa-clock"></i> <strong>${p.years}</strong> yrs</div>
+            </div>
+          </div>
+          <div style="display:flex; padding: 0 20px 20px; gap:8px;">
+            <a href="tel:${p.phone}" class="btn btn-outline btn-sm" style="flex:1;text-align:center;padding:10px;"><i class="fas fa-phone"></i> Call</a>
+            <a href="mailto:${p.email}" class="btn btn-primary btn-sm" style="flex:1;text-align:center;padding:10px;"><i class="fas fa-envelope"></i> Email</a>
+          </div>
+        </div>
+      `;
+    });
+    fGrid.innerHTML = html;
+  }
 
   // Search
   document.getElementById('searchBtn')?.addEventListener('click', performSearch);
@@ -999,5 +1082,226 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.style.opacity = '1';
   });
 
-  console.log(`ProFindr loaded: ${professionals.length} professionals across ${serviceTypes.length} categories in ${allLocations.length} locations`);
+  console.log(`ProFindr loaded: ${professionals.length} service providers across ${serviceTypes.length} categories in ${allLocations.length} locations`);
+  renderBlogs();
 });
+
+// =====================================================
+// BLOG FUNCTIONALITY
+// =====================================================
+const defaultBlogs = [
+  {
+    id: 1,
+    title: '5 Tips for Hurricane-Proofing Your Cayman Islands Home',
+    category: 'Home Improvement',
+    excerpt: 'Essential steps every homeowner in the Cayman Islands should take to protect their property during hurricane season.',
+    content: 'Hurricane season in the Cayman Islands generally runs from June 1st to November 30th. Being prepared well in advance is the single most important step you can take to protect your family and your property.\n\nFirst, inspect your roof and ensure all shingles and tiles are secured. High winds can exploit tiny weaknesses, leading to severe water damage. Have a professional Roofer evaluate your home at least once a year.\n\nSecond, invest in high-quality storm shutters or impact-resistant glass for all windows and doors. Trying to source plywood 48 hours before a storm hits is stressful and risky. Finally, clean your gutters and trim large trees near your property lines to prevent flying debris.',
+    date: 'Apr 5, 2026',
+    readTime: '4 min read',
+    img: 'https://upload.wikimedia.org/wikipedia/commons/a/a1/Tak_-_Ystad-2022.jpg'
+  },
+  {
+    id: 2,
+    title: 'Tropical Landscaping Ideas for Grand Cayman Properties',
+    category: 'Landscaping',
+    excerpt: 'Transform your outdoor space with native Caribbean plants, coral stone pathways, and drought-resistant garden designs.',
+    content: 'Creating a lush, stunning outdoor environment in our tropical climate requires choosing the right flora. Utilizing native Caribbean plants not only guarantees a thriving garden but significantly reduces your water bill.\n\nConsider incorporating Silver Thatch Palm, Bougainvillea, and Hibiscus for vibrant colors. These plants are acclimatized to the salty coastal air and intense sun. To build sturdy pathways, local coral stone provides a uniquely Caymanian aesthetic while ensuring excellent drainage during our heavy summer downpours.\n\nConsult with one of ProFindr’s verified Landscaping experts to design a drought-resistant paradise that elevates your property value and provides a relaxing sanctuary.',
+    date: 'Mar 28, 2026',
+    readTime: '6 min read',
+    img: 'https://upload.wikimedia.org/wikipedia/commons/9/95/Tropical_garden_monte_hg.jpg'
+  },
+  {
+    id: 3,
+    title: 'Understanding Building Permits in the Cayman Islands',
+    category: 'Construction',
+    excerpt: 'A comprehensive guide to the permitting process, required documents, and timelines for residential and commercial builds.',
+    content: 'Navigating the Department of Planning can seem daunting for first-time builders. Understanding the procedural flow is vital for keeping your project on schedule and under budget.\n\nBefore breaking any ground, you must submit detailed architectural drawings, a site plan, and engineering reports. For residential builds, this process typically takes 4 to 8 weeks depending on backend volume. Commercial builds demand far stricter fire and safety evaluations.\n\nAlways partner with a verified General Contractor or Architect who understands the local building code. They will ensure your submissions are flawless, preventing costly "Red Tag" delays down the road.',
+    date: 'Mar 15, 2026',
+    readTime: '8 min read',
+    img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=250&fit=crop'
+  },
+  {
+    id: 4,
+    title: 'Cayman Islands Real Estate Market Update: Q1 2026',
+    category: 'Real Estate',
+    excerpt: 'Property values, market trends, and what buyers and sellers need to know about the current Cayman real estate landscape.',
+    content: 'The first quarter of 2026 has introduced dynamic shifts across Grand Cayman’s real estate sectors. Demand along Seven Mile Beach remains historically high, yet we are seeing significant emerging interest in the Eastern districts and Bodden Town.\n\nFor sellers, inventory levels for mid-tier homes are tight, presenting excellent opportunities for aggressive pricing. For buyers, new condominium developments in South Sound are introducing excellent luxury options.\n\nOverall, interest rates have stabilized. Whether you are looking to invest in a rental property or find your forever home, consulting a verified Realtor early in the process is the key to locking in the best rates.',
+    date: 'Mar 1, 2026',
+    readTime: '5 min read',
+    img: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&h=250&fit=crop'
+  }
+];
+
+function initBlogs() {
+  let blogs = localStorage.getItem('pf_blogs');
+  if (!blogs) {
+    localStorage.setItem('pf_blogs', JSON.stringify(defaultBlogs));
+    return defaultBlogs;
+  }
+  
+  // Retroactively patch missing IDs for older cached local storage sessions
+  let parsed = JSON.parse(blogs);
+  let needsPatch = false;
+  parsed = parsed.map((b, index) => {
+    if (!b.id) {
+      b.id = index + 1;
+      needsPatch = true;
+    }
+    // Update old incorrectly cached kitchen image for Hurricane blog
+    if (b.title === '5 Tips for Hurricane-Proofing Your Cayman Islands Home' && (b.img.includes('1484154218962') || b.img.includes('1600585154340'))) {
+      b.img = 'https://upload.wikimedia.org/wikipedia/commons/a/a1/Tak_-_Ystad-2022.jpg';
+      needsPatch = true;
+    }
+    // Update old or broken images for Landscaping blog
+    if (b.title === 'Tropical Landscaping Ideas for Grand Cayman Properties' && (b.img.includes('1556909114') || b.img.includes('1558904541') || b.img.includes('1591825729269') || b.img.includes('1584622650111'))) {
+      b.img = 'https://upload.wikimedia.org/wikipedia/commons/9/95/Tropical_garden_monte_hg.jpg';
+      needsPatch = true;
+    }
+    return b;
+  });
+  
+  if (needsPatch) {
+    localStorage.setItem('pf_blogs', JSON.stringify(parsed));
+  }
+  return parsed;
+}
+
+function renderBlogs() {
+  const blogs = initBlogs();
+  const blogGridHome = document.getElementById('blogGridContainer');
+  const blogPageGrid = document.getElementById('blogPageGrid');
+
+  let html = '';
+  // If on homepage, only show first 4. On blog.html show all.
+  const displayBlogs = blogPageGrid ? blogs : blogs.slice(0, 4);
+
+  displayBlogs.forEach(b => {
+    html += `
+      <article class="blog-card" onclick="window.location.href='blog-post.html?id=${b.id}'" style="cursor:pointer">
+        <div class="blog-card-img">
+          <img src="${b.img}" alt="${b.title}">
+        </div>
+        <div class="blog-card-body">
+          <span class="blog-card-tag">${b.category}</span>
+          <h3 class="blog-card-title">${b.title}</h3>
+          <p class="blog-card-excerpt">${b.excerpt}</p>
+          <div class="blog-card-meta">
+            <span><i class="fas fa-calendar"></i> ${b.date}</span>
+            <span><i class="fas fa-clock"></i> ${b.readTime}</span>
+          </div>
+        </div>
+      </article>
+    `;
+  });
+
+  if (blogGridHome) {
+    blogGridHome.innerHTML = html;
+  }
+  if (blogPageGrid) {
+    blogPageGrid.innerHTML = html;
+  }
+}
+
+async function handlePostBlog(e) {
+  e.preventDefault();
+  
+  const submitBtn = e.target.querySelector('button[type="submit"]');
+  const originalBtnText = submitBtn.textContent;
+  submitBtn.textContent = 'Processing...';
+  submitBtn.disabled = true;
+
+  const title = document.getElementById('blogTitle').value;
+  const category = document.getElementById('blogCategory').value;
+  const excerpt = document.getElementById('blogExcerpt').value;
+  const content = document.getElementById('blogContent').value;
+  
+  const imgInput = document.getElementById('blogImgFile');
+  const videoInput = document.getElementById('blogVideoFile');
+  
+  let finalImg = '';
+  let finalVideo = '';
+
+  const categoryImages = {
+    'Home Improvement': 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=400&h=250&fit=crop',
+    'Landscaping': 'https://images.unsplash.com/photo-1558904541-efa843a96f0f?w=400&h=250&fit=crop',
+    'Construction': 'https://images.unsplash.com/photo-1541888086925-0c13ee4f4214?w=400&h=250&fit=crop',
+    'Real Estate': 'https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=400&h=250&fit=crop',
+    'Plumbing': 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=400&h=250&fit=crop',
+    'Electrical': 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=400&h=250&fit=crop',
+    'Other': 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400&h=250&fit=crop'
+  };
+
+  // Helper: compress image to base64
+  const compressImage = (file) => {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const max_width = 800; // max width to keep localstorage tight
+          let width = img.width;
+          let height = img.height;
+          
+          if (width > max_width) {
+            height = Math.round((height * max_width) / width);
+            width = max_width;
+          }
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          resolve(canvas.toDataURL('image/jpeg', 0.6)); // 60% quality jpeg
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  };
+
+  if (imgInput && imgInput.files && imgInput.files.length > 0) {
+    try {
+      finalImg = await compressImage(imgInput.files[0]);
+    } catch(err) {
+      console.error("Image compression failed", err);
+    }
+  }
+
+  if (videoInput && videoInput.files && videoInput.files.length > 0) {
+    // Cannot safely fit a video in 5MB localStorage, use a blob session URL for visual demo
+    finalVideo = URL.createObjectURL(videoInput.files[0]);
+  }
+
+  const blogs = initBlogs();
+  const newBlog = {
+    id: Date.now(),
+    title,
+    category,
+    excerpt,
+    content,
+    date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+    readTime: Math.max(1, Math.ceil(content.split(' ').length / 200)) + ' min read',
+    img: finalImg || categoryImages[category] || categoryImages['Other'],
+    video: finalVideo
+  };
+
+  blogs.unshift(newBlog);
+  
+  try {
+    localStorage.setItem('pf_blogs', JSON.stringify(blogs));
+  } catch(e) {
+    alert("Local Storage Quota Exceeded! Your image might be too large. Delete existing posts or clear your storage.");
+    submitBtn.textContent = originalBtnText;
+    submitBtn.disabled = false;
+    return;
+  }
+  
+  closeModal('postBlogModal');
+  showToast('Blog post published successfully!', 'success');
+  
+  submitBtn.textContent = originalBtnText;
+  submitBtn.disabled = false;
+  e.target.reset();
+  
+  renderBlogs();
+}
