@@ -987,11 +987,11 @@ function openProProfile(id) {
     </div>
     
     <div style="display:flex; gap:12px;margin-top:auto;">
-      <div class="btn btn-outline" style="flex:1; display:flex; padding:0; overflow:hidden;">
-        <a href="tel:${p.phone}" style="flex:1; text-align:center; padding:10px; text-decoration:none; color:inherit; display:flex; align-items:center; justify-content:center; gap:8px;">
+      <div style="flex:1; display:flex; border:1.5px solid var(--border); border-radius:var(--radius); overflow:hidden; font-weight:600; font-size:14px; color:var(--text); transition:all 0.2s;">
+        <a href="tel:${p.phone}" style="flex:1; display:flex; align-items:center; justify-content:center; gap:8px; padding:10px; text-decoration:none; color:inherit; transition:background 0.2s;" onmouseover="this.style.background='var(--primary-50)'; this.style.color='var(--primary)';" onmouseout="this.style.background='transparent'; this.style.color='inherit';">
           <i class="fas fa-phone"></i> ${p.phone}
         </a>
-        <button onclick="copyToClipboard('${p.phone}', this)" style="background:transparent; border:none; border-left:1px solid var(--border); border-radius:0; padding:10px 14px; cursor:pointer; color:inherit;" title="Copy Number">
+        <button onclick="copyToClipboard('${p.phone}', this)" style="background:transparent; border:none; border-left:1.5px solid var(--border); padding:0 14px; cursor:pointer; color:var(--text-muted); display:flex; align-items:center; justify-content:center; transition:all 0.15s;" onmouseover="this.style.background='var(--primary-50)'; this.style.color='var(--primary)';" onmouseout="this.style.background='transparent'; this.style.color='var(--text-muted)';" title="Copy Number">
           <i class="fas fa-copy"></i>
         </button>
       </div>
