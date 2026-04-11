@@ -1033,9 +1033,9 @@ function populateCategoryDropdowns() {
   selects.forEach(select => {
     if (!select) return;
     const firstOp = select.querySelector('option');
-    let html = firstOp ? \`<option value="\${firstOp.value}">\${firstOp.textContent}</option>\` : '';
+    let html = firstOp ? `<option value="${firstOp.value}">${firstOp.textContent}</option>` : '';
     serviceTypes.sort().forEach(type => {
-      html += \`<option value="\${type}">\${type}</option>\`;
+      html += `<option value="${type}">${type}</option>`;
     });
     select.innerHTML = html;
   });
