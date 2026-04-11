@@ -1286,7 +1286,7 @@ const defaultBlogs = [
     content: 'Creating a lush, stunning outdoor environment in our tropical climate requires choosing the right flora. Utilizing native Caribbean plants not only guarantees a thriving garden but significantly reduces your water bill.\n\nConsider incorporating Silver Thatch Palm, Bougainvillea, and Hibiscus for vibrant colors. These plants are acclimatized to the salty coastal air and intense sun. To build sturdy pathways, local coral stone provides a uniquely Caymanian aesthetic while ensuring excellent drainage during our heavy summer downpours.\n\nConsult with one of ProFindr’s verified Landscaping experts to design a drought-resistant paradise that elevates your property value and provides a relaxing sanctuary.',
     date: 'Mar 28, 2026',
     readTime: '6 min read',
-    img: 'https://upload.wikimedia.org/wikipedia/commons/9/95/Tropical_garden_monte_hg.jpg'
+    img: 'images/tropical-landscaping.jpg'
   },
   {
     id: 3,
@@ -1331,8 +1331,8 @@ function initBlogs() {
       needsPatch = true;
     }
     // Update old or broken images for Landscaping blog
-    if (b.title === 'Tropical Landscaping Ideas for Grand Cayman Properties' && (b.img.includes('1556909114') || b.img.includes('1558904541') || b.img.includes('1591825729269') || b.img.includes('1584622650111'))) {
-      b.img = 'https://upload.wikimedia.org/wikipedia/commons/9/95/Tropical_garden_monte_hg.jpg';
+    if (b.title === 'Tropical Landscaping Ideas for Grand Cayman Properties' && (b.img.includes('1556909114') || b.img.includes('1558904541') || b.img.includes('1591825729269') || b.img.includes('1584622650111') || b.img.includes('wikimedia'))) {
+      b.img = 'images/tropical-landscaping.jpg';
       needsPatch = true;
     }
     return b;
