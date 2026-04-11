@@ -1183,7 +1183,7 @@ const defaultBlogs = [
     content: 'Hurricane season in the Cayman Islands generally runs from June 1st to November 30th. Being prepared well in advance is the single most important step you can take to protect your family and your property.\n\nFirst, inspect your roof and ensure all shingles and tiles are secured. High winds can exploit tiny weaknesses, leading to severe water damage. Have a professional Roofer evaluate your home at least once a year.\n\nSecond, invest in high-quality storm shutters or impact-resistant glass for all windows and doors. Trying to source plywood 48 hours before a storm hits is stressful and risky. Finally, clean your gutters and trim large trees near your property lines to prevent flying debris.',
     date: 'Apr 5, 2026',
     readTime: '4 min read',
-    img: 'https://upload.wikimedia.org/wikipedia/commons/a/a1/Tak_-_Ystad-2022.jpg'
+    img: 'images/hurricane-house.jpg'
   },
   {
     id: 2,
@@ -1233,8 +1233,8 @@ function initBlogs() {
       needsPatch = true;
     }
     // Update old incorrectly cached kitchen image for Hurricane blog
-    if (b.title === '5 Tips for Hurricane-Proofing Your Cayman Islands Home' && (b.img.includes('1484154218962') || b.img.includes('1600585154340'))) {
-      b.img = 'https://upload.wikimedia.org/wikipedia/commons/a/a1/Tak_-_Ystad-2022.jpg';
+    if (b.title === '5 Tips for Hurricane-Proofing Your Cayman Islands Home' && (b.img.includes('1484154218962') || b.img.includes('1600585154340') || b.img.includes('Tak_-_Ystad'))) {
+      b.img = 'images/hurricane-house.jpg';
       needsPatch = true;
     }
     // Update old or broken images for Landscaping blog
