@@ -481,14 +481,14 @@ function displaySearchResults(results, service, location) {
 
     results.slice(0, 12).forEach(p => {
       html += `
-        <div class="search-result-item">
+        <div class="search-result-item" onclick="openProProfile(${p.id})" style="cursor:pointer">
           <div class="search-result-info">
             <div class="search-result-name">${p.verified ? '<i class="fa-solid fa-circle-check" style="color: var(--success);" title="Verified"></i> ' : ''}${p.name}</div>
             <div class="search-result-detail">${p.trade} &middot; ${p.location} &middot; ${p.jobs} jobs &middot; ${p.years} yrs</div>
           </div>
           <div class="search-result-actions">
-            <a href="tel:${p.phone}" class="ai-contact-btn call"><i class="fas fa-phone"></i> Call</a>
-            <a href="mailto:${p.email}" class="ai-contact-btn email"><i class="fas fa-envelope"></i> Email</a>
+            <a href="tel:${p.phone}" class="ai-contact-btn call" onclick="event.stopPropagation()"><i class="fas fa-phone"></i> Call</a>
+            <a href="mailto:${p.email}" class="ai-contact-btn email" onclick="event.stopPropagation()"><i class="fas fa-envelope"></i> Email</a>
           </div>
         </div>`;
     });
@@ -799,13 +799,13 @@ YOUR BEHAVIOR:
           topResults.forEach(p => {
             const distStr = p.distance !== undefined ? formatDistance(p.distance) : '';
             html += `
-              <div class="ai-result-card">
+              <div class="ai-result-card" onclick="openProProfile(${p.id})" style="cursor:pointer">
                 <div class="ai-result-name">${p.verified ? '<i class="fa-solid fa-circle-check" style="color: var(--success);" title="Verified"></i> ' : ''}${p.name}</div>
                 ${distStr ? `<div class="ai-result-distance">${distStr}</div>` : ''}
                 <div class="ai-result-detail"><i class="fa-solid fa-location-dot"></i> ${p.location} &middot; ${p.jobs} jobs &middot; ${p.years} yrs exp</div>
                 <div class="ai-contact-actions">
-                  <a href="tel:${p.phone}" class="ai-contact-btn call"><i class="fas fa-phone"></i> ${p.phone}</a>
-                  <a href="mailto:${p.email}" class="ai-contact-btn email"><i class="fas fa-envelope"></i> Email</a>
+                  <a href="tel:${p.phone}" class="ai-contact-btn call" onclick="event.stopPropagation()"><i class="fas fa-phone"></i> ${p.phone}</a>
+                  <a href="mailto:${p.email}" class="ai-contact-btn email" onclick="event.stopPropagation()"><i class="fas fa-envelope"></i> Email</a>
                 </div>
               </div>`;
           });
@@ -901,6 +901,62 @@ function searchCategory(cat) {
   document.getElementById('searchLocation').value = '';
   performSearch();
   document.getElementById('searchBar')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function openProProfile(id) {
+  const p = professionals.find(pro => pro.id == id);
+  if (!p) return;
+  const content = document.getElementById('proProfileContent');
+  if (!content) return;
+  
+  let html = `
+    <div style="text-align:center; padding: 24px 0 16px;">
+      <div style="width:72px;height:72px;border-radius:50%;background:var(--primary-light);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 16px;font-weight:700;">
+        <i class="fas fa-user-tie"></i>
+      </div>
+      <h2 style="margin:0 0 8px;font-size:20px;">${p.verified ? '<i class="fa-solid fa-circle-check" style="color: var(--success);" title="Verified"></i> ' : ''}${p.name}</h2>
+      <div style="color:var(--text-muted);font-weight:500;font-size:14px;">${p.trade}</div>
+    </div>
+    
+    <div style="background:var(--surface);border-radius:8px;padding:16px;margin-bottom:16px;text-align:left;">
+      <h4 style="margin:0 0 8px;font-size:14px;color:var(--text-main);">About</h4>
+      <p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.6;">
+        ${p.name} is a premier ${p.trade} professional serving ${p.location} and the wider Cayman Islands. With ${p.years} years of experience and exactly ${p.jobs} completed jobs on the platform, they have built a reputation for reliable and high-quality workmanship. ${p.verified ? 'As a fully verified professional, they have passed all our community checks.' : 'They are an active member of our local service community.'}
+      </p>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:24px;text-align:left;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:36px;height:36px;min-width:36px;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center;color:var(--primary);"><i class="fas fa-location-dot"></i></div>
+        <div>
+          <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px;">Location</div>
+          <div style="font-weight:500;font-size:14px;">${p.location}</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:36px;height:36px;min-width:36px;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center;color:var(--primary);"><i class="fas fa-hammer"></i></div>
+        <div>
+          <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px;">Experience</div>
+          <div style="font-weight:500;font-size:14px;">${p.years} years</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:36px;height:36px;min-width:36px;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center;color:var(--primary);"><i class="fas fa-star"></i></div>
+        <div>
+          <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px;">Completed Jobs</div>
+          <div style="font-weight:500;font-size:14px;">${p.jobs} jobs</div>
+        </div>
+      </div>
+    </div>
+    
+    <div style="display:flex; gap:12px;margin-top:auto;">
+      <a href="tel:${p.phone}" class="btn btn-outline" style="flex:1;text-align:center;"><i class="fas fa-phone"></i> Call</a>
+      <a href="mailto:${p.email}" class="btn btn-primary" style="flex:1;text-align:center;"><i class="fas fa-envelope"></i> Email</a>
+    </div>
+  `;
+  
+  content.innerHTML = html;
+  openModal('proProfileModal');
 }
 
 // =====================================================
@@ -1077,7 +1133,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let html = '';
     topPros.forEach(p => {
       html += `
-        <div class="listing-card">
+        <div class="listing-card" onclick="openProProfile(${p.id})" style="cursor:pointer">
           <div class="listing-card-body" style="padding-top: 24px;">
             <div class="listing-card-category">${p.trade}</div>
             <div class="listing-card-name" style="white-space: normal;">${p.verified ? '<i class="fa-solid fa-circle-check" style="color: var(--success);" title="Verified"></i> ' : ''}${p.name}</div>
@@ -1088,8 +1144,8 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
           </div>
           <div style="display:flex; padding: 0 20px 20px; gap:8px;">
-            <a href="tel:${p.phone}" class="btn btn-outline btn-sm" style="flex:1;text-align:center;padding:10px;"><i class="fas fa-phone"></i> Call</a>
-            <a href="mailto:${p.email}" class="btn btn-primary btn-sm" style="flex:1;text-align:center;padding:10px;"><i class="fas fa-envelope"></i> Email</a>
+            <a href="tel:${p.phone}" class="btn btn-outline btn-sm" style="flex:1;text-align:center;padding:10px;" onclick="event.stopPropagation()"><i class="fas fa-phone"></i> Call</a>
+            <a href="mailto:${p.email}" class="btn btn-primary btn-sm" style="flex:1;text-align:center;padding:10px;" onclick="event.stopPropagation()"><i class="fas fa-envelope"></i> Email</a>
           </div>
         </div>
       `;
