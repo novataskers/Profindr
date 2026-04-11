@@ -186,37 +186,8 @@
         <h2 class="section-title">Jobs People Need A Bid On</h2>
         <button class="btn btn-ghost btn-sm">View All <i class="fas fa-arrow-right"></i></button>
       </div>
-      <div class="fade-up">
-        <div class="job-card">
-          <div class="job-info">
-            <div class="job-title">Villa Renovation — Full Interior Remodel</div>
-            <div class="job-meta"><span><i class="fas fa-location-dot"></i> Seven Mile Beach</span><span><i class="fas fa-dollar-sign"></i> CI$20K–CI$35K</span><span><i class="fas fa-clock"></i> 2 days ago</span></div>
-          </div>
-          <div class="job-actions">
-            <span class="bid-count"><strong>7</strong> bids</span>
-            <button class="btn btn-primary btn-sm" onclick="if(requireAuth('submit a bid')) openModal('bidModal')">Submit Bid</button>
-          </div>
-        </div>
-        <div class="job-card">
-          <div class="job-info">
-            <div class="job-title">Hurricane-Proof Roof Replacement — Waterfront</div>
-            <div class="job-meta"><span><i class="fas fa-location-dot"></i> West Bay</span><span><i class="fas fa-dollar-sign"></i> CI$12K–CI$18K</span><span><i class="fas fa-clock"></i> 5 hours ago</span></div>
-          </div>
-          <div class="job-actions">
-            <span class="bid-count"><strong>3</strong> bids</span>
-            <button class="btn btn-primary btn-sm" onclick="if(requireAuth('submit a bid')) openModal('bidModal')">Submit Bid</button>
-          </div>
-        </div>
-        <div class="job-card">
-          <div class="job-info">
-            <div class="job-title">Electrical Panel Upgrade — Commercial Property</div>
-            <div class="job-meta"><span><i class="fas fa-location-dot"></i> George Town</span><span><i class="fas fa-dollar-sign"></i> CI$3K–CI$6K</span><span><i class="fas fa-clock"></i> 1 day ago</span></div>
-          </div>
-          <div class="job-actions">
-            <span class="bid-count"><strong>12</strong> bids</span>
-            <button class="btn btn-primary btn-sm" onclick="if(requireAuth('submit a bid')) openModal('bidModal')">Submit Bid</button>
-          </div>
-        </div>
+      <div class="fade-up" id="jobsGridContainer">
+        <!-- JS populated -->
       </div>
     </div>
   </section>
@@ -431,11 +402,11 @@
       <h2>Post a Job</h2>
       <p class="modal-sub">Describe your project and get bids from local Cayman Islands service providers.</p>
       <form onsubmit="handlePostJob(event)">
-        <div class="form-field"><label>Job Title</label><input type="text" placeholder="e.g. Villa Renovation" required></div>
-        <div class="form-field"><label>Category</label><select><option>General Contractor</option><option>Plumber</option><option>Electrician</option><option>Roofer</option><option>HVAC</option><option>Painter</option><option>Landscaping</option><option>Realtor</option><option>Other</option></select></div>
-        <div class="form-field"><label>Budget Range (CI$)</label><input type="text" placeholder="e.g. CI$5,000 – CI$10,000"></div>
-        <div class="form-field"><label>Location</label><select><option>George Town</option><option>West Bay</option><option>Seven Mile Beach</option><option>Bodden Town</option><option>East End</option><option>North Side</option><option>Savannah</option><option>Prospect</option><option>Camana Bay</option><option>Red Bay</option><option>South Sound</option><option>Newlands</option><option>Cayman Brac</option><option>Little Cayman</option></select></div>
-        <div class="form-field"><label>Description</label><textarea rows="3" placeholder="Describe your project..."></textarea></div>
+        <div class="form-field"><label>Job Title</label><input type="text" id="postJobModalTitle" placeholder="e.g. Villa Renovation" required></div>
+        <div class="form-field"><label>Category</label><select id="postJobModalCategory" required><option value="">Select Category...</option></select></div>
+        <div class="form-field"><label>Budget Range (CI$)</label><input type="text" id="postJobModalBudget" placeholder="e.g. CI$5,000 – CI$10,000"></div>
+        <div class="form-field"><label>Location</label><select id="postJobModalLocation" required><option value="">Select Location...</option><option>George Town</option><option>West Bay</option><option>Seven Mile Beach</option><option>Bodden Town</option><option>East End</option><option>North Side</option><option>Savannah</option><option>Prospect</option><option>Camana Bay</option><option>Red Bay</option><option>South Sound</option><option>Newlands</option><option>Cayman Brac</option><option>Little Cayman</option></select></div>
+        <div class="form-field"><label>Description</label><textarea id="postJobModalDesc" rows="3" placeholder="Describe your project..." required></textarea></div>
         <button type="submit" class="btn btn-primary">Post Job</button>
       </form>
     </div>

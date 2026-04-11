@@ -930,8 +930,13 @@ function handleLogin(e) {
 function handlePostJob(e) {
   e.preventDefault();
   if (!requireAuth('post a job')) return;
+  const title = document.getElementById('postJobModalTitle')?.value;
+  const budget = document.getElementById('postJobModalBudget')?.value;
+  const location = document.getElementById('postJobModalLocation')?.value;
+  saveNewJob(title, budget, location);
   closeModal('postJobModal');
   showToast('Job posted successfully!', 'success');
+  e.target.reset();
 }
 
 function handleBid(e) {
@@ -955,9 +960,87 @@ function handlePostLeftover(e) {
 
 function handlePostJobPage(e) {
   e.preventDefault();
+  const title = document.getElementById('postJobPageTitle')?.value;
+  const budget = document.getElementById('postJobPageBudget')?.value;
+  const location = document.getElementById('postJobPageLocation')?.value;
+  saveNewJob(title, budget, location);
   showToast('Job posted successfully! Service providers will start bidding soon.', 'success');
   setTimeout(() => { window.location.href = 'index.html#jobs'; }, 1500);
 }
+
+// =====================================================
+// DYNAMIC JOBS
+// =====================================================
+const defaultJobs = [
+  { id: 1, title: 'Villa Renovation — Full Interior Remodel', location: 'Seven Mile Beach', budget: 'CI$20K–CI$35K', timeAgo: '2 days ago', bids: 7 },
+  { id: 2, title: 'Hurricane-Proof Roof Replacement — Waterfront', location: 'West Bay', budget: 'CI$12K–CI$18K', timeAgo: '5 hours ago', bids: 3 },
+  { id: 3, title: 'Electrical Panel Upgrade — Commercial Property', location: 'George Town', budget: 'CI$3K–CI$6K', timeAgo: '1 day ago', bids: 12 }
+];
+
+function initJobs() {
+  let jobs = localStorage.getItem('pf_jobs');
+  if (!jobs) {
+    localStorage.setItem('pf_jobs', JSON.stringify(defaultJobs));
+    return defaultJobs;
+  }
+  return JSON.parse(jobs);
+}
+
+function renderJobs() {
+  const container = document.getElementById('jobsGridContainer');
+  if (!container) return;
+  const jobs = initJobs();
+  let html = '';
+  jobs.slice(0, 3).forEach(j => {
+    html += `
+      <div class="job-card">
+        <div class="job-info">
+          <div class="job-title">${j.title}</div>
+          <div class="job-meta"><span><i class="fas fa-location-dot"></i> ${j.location}</span><span><i class="fas fa-dollar-sign"></i> ${j.budget || 'Open Budget'}</span><span><i class="fas fa-clock"></i> ${j.timeAgo}</span></div>
+        </div>
+        <div class="job-actions">
+          <span class="bid-count"><strong>${j.bids}</strong> bids</span>
+          <button class="btn btn-primary btn-sm" onclick="if(requireAuth('submit a bid')) openModal('bidModal')">Submit Bid</button>
+        </div>
+      </div>
+    `;
+  });
+  container.innerHTML = html;
+}
+
+function saveNewJob(title, budget, location) {
+  if (!title) return;
+  const jobs = initJobs();
+  const newJob = {
+    id: Date.now(),
+    title: title,
+    location: location || 'Grand Cayman',
+    budget: budget || 'Open Budget',
+    timeAgo: 'Just now',
+    bids: 0
+  };
+  jobs.unshift(newJob);
+  localStorage.setItem('pf_jobs', JSON.stringify(jobs));
+  renderJobs();
+}
+
+function populateCategoryDropdowns() {
+  const selects = [
+    document.getElementById('postJobModalCategory'),
+    document.getElementById('postJobPageCategory')
+  ];
+  
+  selects.forEach(select => {
+    if (!select) return;
+    const firstOp = select.querySelector('option');
+    let html = firstOp ? \`<option value="\${firstOp.value}">\${firstOp.textContent}</option>\` : '';
+    serviceTypes.sort().forEach(type => {
+      html += \`<option value="\${type}">\${type}</option>\`;
+    });
+    select.innerHTML = html;
+  });
+}
+
 
 // =====================================================
 // INIT
@@ -1083,6 +1166,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   console.log(`ProFindr loaded: ${professionals.length} service providers across ${serviceTypes.length} categories in ${allLocations.length} locations`);
+  populateCategoryDropdowns();
+  renderJobs();
   renderBlogs();
 });
 

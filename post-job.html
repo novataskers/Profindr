@@ -67,33 +67,24 @@
           <form onsubmit="handlePostJobPage(event)">
             <div class="form-field">
               <label>Job Title</label>
-              <input type="text" placeholder="e.g. Villa Renovation — Full Interior Remodel" required>
+              <input type="text" id="postJobPageTitle" placeholder="e.g. Villa Renovation — Full Interior Remodel" required>
             </div>
 
             <div class="form-field">
               <label>Category</label>
-              <select required>
+              <select id="postJobPageCategory" required>
                 <option value="">Select a category...</option>
-                <option>General Contractor</option>
-                <option>Plumber</option>
-                <option>Electrician</option>
-                <option>Roofer</option>
-                <option>HVAC Technician</option>
-                <option>Painter</option>
-                <option>Landscaper</option>
-                <option>Realtor</option>
-                <option>Other</option>
               </select>
             </div>
 
             <div class="form-field">
               <label>Budget Range (CI$)</label>
-              <input type="text" placeholder="e.g. CI$5,000 – CI$10,000">
+              <input type="text" id="postJobPageBudget" placeholder="e.g. CI$5,000 – CI$10,000">
             </div>
 
             <div class="form-field">
               <label>Location</label>
-              <select required>
+              <select id="postJobPageLocation" required>
                 <option value="">Select your location...</option>
                 <option>George Town</option>
                 <option>West Bay</option>
@@ -132,7 +123,7 @@
 
             <div class="form-field">
               <label>Project Description</label>
-              <textarea rows="5" placeholder="Describe your project in detail: What work needs to be done? What materials are needed? Any special requirements or preferences? The more detail you provide, the more accurate bids you'll receive." required></textarea>
+              <textarea id="postJobPageDesc" rows="5" placeholder="Describe your project in detail: What work needs to be done? What materials are needed? Any special requirements or preferences? The more detail you provide, the more accurate bids you'll receive." required></textarea>
             </div>
 
             <div class="form-field">
