@@ -987,7 +987,7 @@ function openProProfile(id) {
     </div>
     
     <div style="display:flex; gap:12px;margin-top:auto;">
-      <a href="tel:${p.phone}" class="btn btn-outline" style="flex:1;text-align:center;"><i class="fas fa-phone"></i> Call</a>
+      <a href="tel:${p.phone}" class="btn btn-outline" style="flex:1;text-align:center;"><i class="fas fa-phone"></i> ${p.phone}</a>
       <a href="mailto:${p.email}" class="btn btn-primary" style="flex:1;text-align:center;"><i class="fas fa-envelope"></i> Email</a>
     </div>
   `;
