@@ -458,10 +458,25 @@ function performSearch() {
   displaySearchResults(results, service, location);
 }
 
+let currentSearchResults = [];
+let currentSearchQuery = '';
+let currentSearchPage = 1;
+const RESULTS_PER_PAGE = 12;
+
 function displaySearchResults(results, service, location) {
+  currentSearchResults = results;
+  currentSearchQuery = [service, location].filter(Boolean).join(' in ');
+  currentSearchPage = 1;
+  
+  renderSearchPage();
+  document.getElementById('searchResults')?.classList.add('active');
+}
+
+function renderSearchPage() {
   const container = document.getElementById('searchResults');
   if (!container) return;
-  const query = [service, location].filter(Boolean).join(' in ');
+  const results = currentSearchResults;
+  const query = currentSearchQuery;
 
   if (results.length === 0) {
     container.innerHTML = `
@@ -472,33 +487,55 @@ function displaySearchResults(results, service, location) {
       <div style="padding:24px;text-align:center;color:var(--text-muted);font-size:13px;">
         No service providers found. Try a different search term or location.
       </div>`;
-  } else {
-    let html = `
-      <div class="search-results-header">
-        <span><strong>${results.length}</strong> results for "${query}"</span>
-        <button class="btn btn-ghost btn-xs" onclick="closeSearchResults()">✕ Close</button>
-      </div>`;
-
-    results.slice(0, 12).forEach(p => {
-      html += `
-        <div class="search-result-item" onclick="openProProfile(${p.id})" style="cursor:pointer">
-          <div class="search-result-info">
-            <div class="search-result-name">${p.verified ? '<i class="fa-solid fa-circle-check" style="color: var(--success);" title="Verified"></i> ' : ''}${p.name}</div>
-            <div class="search-result-detail">${p.trade} &middot; ${p.location} &middot; ${p.jobs} jobs &middot; ${p.years} yrs</div>
-          </div>
-          <div class="search-result-actions">
-            <a href="tel:${p.phone}" class="ai-contact-btn call" onclick="event.stopPropagation()"><i class="fas fa-phone"></i> Call</a>
-            <a href="mailto:${p.email}" class="ai-contact-btn email" onclick="event.stopPropagation()"><i class="fas fa-envelope"></i> Email</a>
-          </div>
-        </div>`;
-    });
-
-    if (results.length > 12) {
-      html += `<div style="padding:12px 16px;text-align:center;font-size:12px;color:var(--text-muted);border-top:1px solid var(--border);">Showing 12 of ${results.length} results</div>`;
-    }
-    container.innerHTML = html;
+    return;
   }
-  container.classList.add('active');
+
+  let html = `
+    <div class="search-results-header">
+      <span><strong>${results.length}</strong> results for "${query}"</span>
+      <button class="btn btn-ghost btn-xs" onclick="closeSearchResults()">✕ Close</button>
+    </div>`;
+
+  const startIdx = (currentSearchPage - 1) * RESULTS_PER_PAGE;
+  const endIdx = startIdx + RESULTS_PER_PAGE;
+  const pageResults = results.slice(startIdx, endIdx);
+
+  pageResults.forEach(p => {
+    html += `
+      <div class="search-result-item" onclick="openProProfile(${p.id})" style="cursor:pointer">
+        <div class="search-result-info">
+          <div class="search-result-name">${p.verified ? '<i class="fa-solid fa-circle-check" style="color: var(--success);" title="Verified"></i> ' : ''}${p.name}</div>
+          <div class="search-result-detail">${p.trade} &middot; ${p.location} &middot; ${p.jobs} jobs &middot; ${p.years} yrs</div>
+        </div>
+        <div class="search-result-actions">
+          <a href="tel:${p.phone}" class="ai-contact-btn call" onclick="event.stopPropagation()"><i class="fas fa-phone"></i> Call</a>
+          <a href="mailto:${p.email}" class="ai-contact-btn email" onclick="event.stopPropagation()"><i class="fas fa-envelope"></i> Email</a>
+        </div>
+      </div>`;
+  });
+
+  const totalPages = Math.ceil(results.length / RESULTS_PER_PAGE);
+  if (totalPages > 1) {
+    const prevDisabled = currentSearchPage === 1 ? 'disabled style="opacity:0.5;pointer-events:none;"' : '';
+    const nextDisabled = currentSearchPage === totalPages ? 'disabled style="opacity:0.5;pointer-events:none;"' : '';
+    html += `
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--border);font-size:12px;color:var(--text-muted);">
+        <span>Showing ${startIdx + 1}&ndash;${Math.min(endIdx, results.length)} of ${results.length} results</span>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-outline btn-xs" ${prevDisabled} onclick="changeSearchPage(-1)" style="padding:4px 8px;"><i class="fas fa-chevron-left"></i> Prev</button>
+          <button class="btn btn-outline btn-xs" ${nextDisabled} onclick="changeSearchPage(1)" style="padding:4px 8px;">Next <i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>`;
+  } else {
+    html += `<div style="padding:12px 16px;text-align:center;font-size:12px;color:var(--text-muted);border-top:1px solid var(--border);">Showing all ${results.length} results</div>`;
+  }
+  
+  container.innerHTML = html;
+}
+
+function changeSearchPage(delta) {
+  currentSearchPage += delta;
+  renderSearchPage();
 }
 
 function closeSearchResults() {
