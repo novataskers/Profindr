@@ -987,13 +987,33 @@ function openProProfile(id) {
     </div>
     
     <div style="display:flex; gap:12px;margin-top:auto;">
-      <a href="tel:${p.phone}" class="btn btn-outline" style="flex:1;text-align:center;"><i class="fas fa-phone"></i> ${p.phone}</a>
+      <div class="btn btn-outline" style="flex:1; display:flex; padding:0; overflow:hidden;">
+        <a href="tel:${p.phone}" style="flex:1; text-align:center; padding:10px; text-decoration:none; color:inherit; display:flex; align-items:center; justify-content:center; gap:8px;">
+          <i class="fas fa-phone"></i> ${p.phone}
+        </a>
+        <button onclick="copyToClipboard('${p.phone}', this)" style="background:transparent; border:none; border-left:1px solid var(--border); border-radius:0; padding:10px 14px; cursor:pointer; color:inherit;" title="Copy Number">
+          <i class="fas fa-copy"></i>
+        </button>
+      </div>
       <a href="mailto:${p.email}" class="btn btn-primary" style="flex:1;text-align:center;"><i class="fas fa-envelope"></i> Email</a>
     </div>
   `;
   
   content.innerHTML = html;
   openModal('proProfileModal');
+}
+
+function copyToClipboard(text, btn) {
+  navigator.clipboard.writeText(text).then(() => {
+    const originalHtml = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-check" style="color:var(--success)"></i>';
+    showToast('Number copied to clipboard!', 'success');
+    setTimeout(() => {
+      btn.innerHTML = originalHtml;
+    }, 2000);
+  }).catch(err => {
+    console.error('Failed to copy text: ', err);
+  });
 }
 
 // =====================================================
